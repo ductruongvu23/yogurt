@@ -79,6 +79,21 @@ describe('transcribe', () => {
     const tr = createTranscriber({ url: async () => s.url, prompt: () => 'With Alex Morgan of Zentrik.' })
     expect((await tr(chunk('them', 0))).map((l) => l.text)).toEqual(['Shall we start with the roadmap?'])
   })
+  it('reads a chunk again without the prompt when whisper made up an outro or read the prompt back over it', async () => {
+    const s = await stub([
+      { language: 'vietnamese', segments: [{ start: 0, end: 8, text: ' Hãy subscribe cho kênh Ghiền Mì Gõ Để không bỏ lỡ những' }, { start: 8, end: 9, text: ' video hấp dẫn' }] },
+      say('Bộ dữ liệu này mới được công bố', 'vietnamese'),
+      say('VDT.', 'vietnamese'), say('Nhóm thứ nhất là sự vận hành', 'vietnamese'),
+      say('Nhóm thứ hai là phần hạ tầng', 'vietnamese'),
+    ])
+    const tr = createTranscriber({ url: async () => s.url, prompt: () => 'With VDT.' })
+    expect((await tr(chunk('them', 0))).map((l) => l.text)).toEqual(['Bộ dữ liệu này mới được công bố'])
+    expect((await tr(chunk('them', 2000))).map((l) => l.text)).toEqual(['Nhóm thứ nhất là sự vận hành'])
+    expect(s.seen.map((r) => r.fields.prompt)).toEqual(['With VDT.', undefined, 'With VDT.', undefined])
+    // a good reading is not asked twice
+    expect((await tr(chunk('them', 4000))).map((l) => l.text)).toEqual(['Nhóm thứ hai là phần hạ tầng'])
+    expect(s.seen).toHaveLength(5)
+  })
   it('takes off prompt names read back as a speaker label, with their words, and keeps the speech', async () => {
     const s = await stub([{ segments: [{ start: 0, end: 2, text: ' Alex Morgan: Shall we start?', words: [
       { word: ' Alex', start: 0, end: 0.2 }, { word: ' Morgan:', start: 0.2, end: 0.4 }, { word: ' Shall', start: 0.5, end: 0.8 }, { word: ' we', start: 0.8, end: 1 }, { word: ' start?', start: 1, end: 1.4 },

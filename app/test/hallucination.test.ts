@@ -99,7 +99,9 @@ describe("whisper's subtitle credits (#138: Russian ones on a quiet track)", () 
       'Sottotitoli creati dalla comunità Amara.org', 'Subtítulos realizados por la comunidad de Amara.org', 'Legendas pela comunidade Amara.org',
       'Napisy wykonane przez Jana Kowalskiego', 'Ondertiteling door Jan de Vries', '字幕由Amara.org社区提供',
       'Hãy subscribe cho kênh Ghiền Mì Gõ Để không bỏ lỡ những video hấp dẫn', 'Hãy đăng ký kênh La La School để không bỏ lỡ những video hấp dẫn',
+      'Các bạn hãy đăng kí cho kênh lalaschool Để không bỏ lỡ', 'video hấp dẫn', 'những video hấp dẫn',
     ]) expect(isSubtitleCredit(t), t).toBe(true)
+    expect(isSubtitleCredit('Video hấp dẫn nhất tuần này là gì?')).toBe(false)
   })
   it('are not real sentences that mention subtitles or an editor', () => {
     for (const t of [

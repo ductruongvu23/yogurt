@@ -166,7 +166,8 @@ async function post(t: Target, samples: Float32Array, fields: Record<string, str
 }
 
 /** a server's segments as lines on meeting time, less what was never said (noise tags, the prompt read back, stock lines over a faint sound) */
-function linesOf(c: Chunk, segments: Heard[], prompt: string): Line[] {
+function linesOf(c: Chunk, segments: Heard[], prompt: string, seen?: { madeUp: boolean }): Line[] {
+  const promptWords = new Set(tokens(prompt))
   // under 300 ms of clearly loud audio: a faint sound, where whisper's stock lines are made up
   const faint = c.clearMs !== undefined && c.clearMs < MIN_CLEAR_MS
   const lines: Line[] = []
@@ -178,7 +179,9 @@ function linesOf(c: Chunk, segments: Heard[], prompt: string): Line[] {
     if ((s.no_speech_prob ?? 0) > 0.6 && (s.avg_logprob ?? 0) < -1) continue
     // read back from the prompt, or a stock line over a faint sound: whisper had nothing to read
     // a subtitle credit is never said in a meeting, faint or not
-    if (isPromptEcho(text, prompt) || isSubtitleCredit(text) || (faint && isSilenceGuess(text))) continue
+    if (isPromptEcho(text, prompt) || isSubtitleCredit(text) || (faint && isSilenceGuess(text))) { if (seen && !isSilenceGuess(text)) seen.madeUp = true; continue }
+    // a line of nothing but the prompt's words ("VDT.") is kept, a name can be said, but it is a sign whisper read the prompt back
+    if (seen && promptWords.size && tokens(text).every((w) => promptWords.has(w))) seen.madeUp = true
     // the label's words (through the one carrying its colon) go with it
     const kept = text === said ? s.words : s.words?.slice((s.words.findIndex((w) => w.word.includes(':')) + 1) || 0)
     const words = kept?.map((w) => ({ text: w.word, startMs: Math.round(c.startMs + w.start * 1000), endMs: Math.round(c.startMs + w.end * 1000) }))
@@ -263,7 +266,15 @@ export function createTranscriber(o: Opts): Transcribe {
     if (!guess) fields.no_language_probabilities = 'true'
     if (prompt) fields.prompt = prompt
     const body = (await post(target, c.samples, fields, { signal: o.signal, fetchFn: o.fetchFn, timed: !partial })) as Verbose
-    const lines = linesOf(c, body.segments ?? [], prompt)
+    const seen = { madeUp: false }
+    let lines = linesOf(c, body.segments ?? [], prompt, seen)
+    // An English prompt can tip whisper, on Vietnamese speech, into reading the prompt back or making up a video outro
+    // over the whole chunk ("With VDT." read as "VDT.", real speech lost): the chunk is read once more without it.
+    if (prompt && !partial && seen.madeUp) {
+      const { prompt: _, ...plain } = fields
+      const again = linesOf(c, ((await post(target, c.samples, plain, { signal: o.signal, fetchFn: o.fetchFn, timed: false })) as Verbose).segments ?? [], prompt)
+      if (joinSaid(again.map((l) => l.text)).length > joinSaid(lines.map((l) => l.text)).length) lines = again
+    }
     return { lines, text: joinSaid(lines.map((l) => l.text)), language: body.detected_language ?? body.language ?? 'auto', prob: body.detected_language_probability ?? 0 }
   }
 
