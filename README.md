@@ -12,6 +12,8 @@
 <a href="https://github.com/FrigadeHQ/yogurt">GitHub</a>
 </div>
 
+> **This fork** of [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) adds a **PDF report** to the Share menu: meeting stats, a talk-time chart and a speaker timeline, then the notes and the transcript. Its releases are Windows x64 only and unsigned: if SmartScreen stops the installer, choose **More info → Run anyway**. [Download the fork for Windows](https://github.com/ductruongvu23/yogurt/releases/latest/download/Yogurt-windows-x64-setup.exe).
+
 ## Introduction
 
 Yogurt records your microphone and call audio, then transcribes and summarizes on your Mac, Windows or Linux computer. It names speakers from Zoom, Teams and Meet and answers questions across meetings with sources.
@@ -46,6 +48,7 @@ brew install --cask frigadehq/yogurt/yogurt
 - **Answers with sources.** Yogurt answers questions across meetings and links to the source.
 - **Folders and search.** You can find meetings by folder, title, notes or transcript.
 - **Copy and export.** You can copy notes or transcripts, or save both as Markdown.
+- **PDF report** (this fork). Save a meeting as an A4 PDF with stat cards (duration, attendees, speakers, words), a talk-time donut, a speaker timeline, the notes and the transcript.
 - **Local MCP server.** When you turn this on, apps on your computer can read your notes, transcripts, saved audio and each meeting's calendar details (attendees' names and emails).
 - **Automatic stop.** By default, Yogurt stops recording when it detects that your call has ended. A recording you start yourself with New note asks first instead, since it may not be a call.
 

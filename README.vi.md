@@ -14,6 +14,8 @@
 
 <div align="center"><sub><i>Dịch từ <a href="README.md">README tiếng Anh</a>. Nếu có khác biệt, bản tiếng Anh là bản mới nhất.</i></sub></div>
 
+> **Bản fork này** của [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) thêm mục **báo cáo PDF** vào menu Chia sẻ: số liệu cuộc họp, biểu đồ thời gian nói và dòng thời gian người nói, kèm ghi chú và bản chép lời. Bản phát hành của fork chỉ có Windows x64 và chưa được ký số: nếu SmartScreen chặn trình cài đặt, chọn **More info → Run anyway**. [Tải bản fork cho Windows](https://github.com/ductruongvu23/yogurt/releases/latest/download/Yogurt-windows-x64-setup.exe).
+
 ## Giới thiệu
 
 Yogurt ghi âm từ micrô và cuộc gọi, sau đó chép lời và tóm tắt ngay trên máy Mac, Windows hoặc Linux của bạn. Ứng dụng ghi tên người nói trong các cuộc gọi Zoom, Teams và Meet, đồng thời trả lời câu hỏi dựa trên nhiều cuộc họp và dẫn nguồn cho câu trả lời.
@@ -48,6 +50,7 @@ brew install --cask frigadehq/yogurt/yogurt
 - **Trả lời có dẫn nguồn.** Yogurt trả lời câu hỏi dựa trên nhiều cuộc họp và cung cấp liên kết đến nguồn.
 - **Thư mục và tìm kiếm.** Bạn có thể tìm cuộc họp theo thư mục, tiêu đề, ghi chú hoặc bản chép lời.
 - **Sao chép và xuất.** Bạn có thể sao chép ghi chú hoặc bản chép lời, hay lưu cả hai ở định dạng Markdown.
+- **Báo cáo PDF** (bản fork này). Lưu cuộc họp thành file PDF khổ A4 gồm các thẻ số liệu (thời lượng, người tham dự, người nói, số từ), biểu đồ tròn thời gian nói, dòng thời gian người nói, ghi chú và bản chép lời.
 - **Máy chủ MCP cục bộ.** Khi bạn bật tính năng này, các ứng dụng trên máy có thể đọc ghi chú, bản chép lời, bản ghi âm đã lưu và thông tin lịch của từng cuộc họp (tên và địa chỉ email của người tham dự).
 - **Tự động dừng ghi âm.** Theo mặc định, Yogurt dừng ghi âm khi phát hiện cuộc gọi đã kết thúc. Nếu bạn tự bắt đầu ghi âm bằng nút Ghi chú mới, Yogurt sẽ hỏi trước khi dừng vì có thể bạn đang ghi âm ngoài cuộc gọi.
 
