@@ -1005,5 +1005,9 @@
   "Models in use": "ব্যবহৃত মডেল",
   "Running now": "এখন চলছে",
   "Reads a minute of speech in {seconds} s on this computer.": "এই কম্পিউটারে এক মিনিটের কথা {seconds} সেকেন্ডে পড়ে।",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "কোন মডেল আপনার মিটিং লিখে রাখে, কেন সেগুলো বাছা হয়েছে, আর এখন কী চলছে।"
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "কোন মডেল আপনার মিটিং লিখে রাখে, কেন সেগুলো বাছা হয়েছে, আর এখন কী চলছে।",
+  "Automatic": "স্বয়ংক্রিয়",
+  "Notes model": "নোট মডেল",
+  "Picked by the speed check on this computer.": "এই কম্পিউটারে গতি পরীক্ষা দিয়ে বাছা হয়।",
+  "Used from the next recording or transcription.": "পরের রেকর্ডিং বা ট্রান্সক্রিপশন থেকে ব্যবহার হবে।"
 }

@@ -1067,5 +1067,9 @@
   "Models in use": "Моделі, що використовуються",
   "Running now": "Працює зараз",
   "Reads a minute of speech in {seconds} s on this computer.": "Розпізнає хвилину мовлення за {seconds} с на цьому комп’ютері.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "Які моделі розшифровують ваші зустрічі, чому їх обрано і що працює зараз."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Які моделі розшифровують ваші зустрічі, чому їх обрано і що працює зараз.",
+  "Automatic": "Автоматично",
+  "Notes model": "Модель нотаток",
+  "Picked by the speed check on this computer.": "Обирається перевіркою швидкості на цьому комп’ютері.",
+  "Used from the next recording or transcription.": "Використовується з наступного запису чи розшифрування."
 }

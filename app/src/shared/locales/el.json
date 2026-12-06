@@ -1032,5 +1032,9 @@
   "Models in use": "Μοντέλα σε χρήση",
   "Running now": "Εκτελείται τώρα",
   "Reads a minute of speech in {seconds} s on this computer.": "Διαβάζει ένα λεπτό ομιλίας σε {seconds} δ. σε αυτόν τον υπολογιστή.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "Ποια μοντέλα απομαγνητοφωνούν τις συσκέψεις σας, γιατί επιλέχθηκαν και τι εκτελείται τώρα."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Ποια μοντέλα απομαγνητοφωνούν τις συσκέψεις σας, γιατί επιλέχθηκαν και τι εκτελείται τώρα.",
+  "Automatic": "Αυτόματα",
+  "Notes model": "Μοντέλο σημειώσεων",
+  "Picked by the speed check on this computer.": "Επιλέγεται από τον έλεγχο ταχύτητας σε αυτόν τον υπολογιστή.",
+  "Used from the next recording or transcription.": "Χρησιμοποιείται από την επόμενη ηχογράφηση ή απομαγνητοφώνηση."
 }

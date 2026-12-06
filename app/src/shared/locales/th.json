@@ -972,5 +972,9 @@
   "Models in use": "โมเดลที่ใช้อยู่",
   "Running now": "กำลังทำงาน",
   "Reads a minute of speech in {seconds} s on this computer.": "อ่านเสียงพูด 1 นาทีใน {seconds} วินาทีบนคอมพิวเตอร์เครื่องนี้",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "โมเดลใดถอดความการประชุมของคุณ ทำไมจึงเลือกโมเดลนั้น และอะไรกำลังทำงานอยู่"
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "โมเดลใดถอดความการประชุมของคุณ ทำไมจึงเลือกโมเดลนั้น และอะไรกำลังทำงานอยู่",
+  "Automatic": "อัตโนมัติ",
+  "Notes model": "โมเดลสรุปโน้ต",
+  "Picked by the speed check on this computer.": "เลือกโดยการทดสอบความเร็วบนคอมพิวเตอร์เครื่องนี้",
+  "Used from the next recording or transcription.": "ใช้ตั้งแต่การบันทึกหรือการถอดความครั้งถัดไป"
 }

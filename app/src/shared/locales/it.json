@@ -1050,5 +1050,9 @@
   "Models in use": "Modelli in uso",
   "Running now": "In esecuzione",
   "Reads a minute of speech in {seconds} s on this computer.": "Legge un minuto di parlato in {seconds} s su questo computer.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "Quali modelli trascrivono le tue riunioni, perché sono stati scelti e cosa è in esecuzione ora."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Quali modelli trascrivono le tue riunioni, perché sono stati scelti e cosa è in esecuzione ora.",
+  "Automatic": "Automatico",
+  "Notes model": "Modello delle note",
+  "Picked by the speed check on this computer.": "Scelto dal test di velocità su questo computer.",
+  "Used from the next recording or transcription.": "Usato dalla prossima registrazione o trascrizione."
 }

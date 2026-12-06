@@ -972,5 +972,9 @@
   "Models in use": "사용 중인 모델",
   "Running now": "지금 실행 중",
   "Reads a minute of speech in {seconds} s on this computer.": "이 컴퓨터에서 1분 분량의 말을 {seconds}초 만에 읽습니다.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "어떤 모델이 회의를 받아쓰는지, 왜 선택되었는지, 지금 무엇이 실행 중인지 보여 줍니다."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "어떤 모델이 회의를 받아쓰는지, 왜 선택되었는지, 지금 무엇이 실행 중인지 보여 줍니다.",
+  "Automatic": "자동",
+  "Notes model": "노트 모델",
+  "Picked by the speed check on this computer.": "이 컴퓨터의 속도 검사로 선택됩니다.",
+  "Used from the next recording or transcription.": "다음 녹음이나 받아쓰기부터 사용됩니다."
 }

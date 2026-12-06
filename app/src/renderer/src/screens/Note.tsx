@@ -44,6 +44,7 @@ import { MicMenu } from '../components/MicMenu'
 import { SpokenMenu } from '../components/SpokenMenu'
 import { RecordingHint } from '../components/RecordingHint'
 import { FolderChip, FolderPicker, type FolderSuggestion } from '../components/FolderPicker'
+import { SpeechChip } from '../components/SpeechChip'
 import { FolderName } from '../components/FolderDialogs'
 import { Swap } from '../components/Swap'
 import { StopIcon } from '../components/StopIcon'
@@ -412,6 +413,7 @@ export function Note({ id, onTitleChange, at, folderSuggestion, onSource, onResu
               <NoteDate m={m} />
               <People m={m} />
               <FolderChip meetingId={id} onNew={() => setNamingFolder(true)} suggestion={folderSuggestion} />
+              <SpeechChip again={{ reason: transcriptReason, run: () => void runTranscript(true) }} />
             </div>
             <div data-testid={recording ? 'rec-bar' : 'note-bar'} className="note-header-actions">
               <div className="note-recorder-controls">

@@ -18,6 +18,8 @@ const api: YogurtApi = {
   models: {
     list: () => ipcRenderer.invoke('models:list'),
     asr: () => ipcRenderer.invoke('models:asr'),
+    choose: (file) => ipcRenderer.invoke('models:choose', file),
+    usage: () => ipcRenderer.invoke('models:usage'),
     remove: id => ipcRenderer.invoke('models:remove', id),
   },
   setup: {

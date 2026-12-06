@@ -1029,5 +1029,9 @@
   "Models in use": "Gebruikte modellen",
   "Running now": "Nu actief",
   "Reads a minute of speech in {seconds} s on this computer.": "Leest een minuut spraak in {seconds} s op deze computer.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "Welke modellen je vergaderingen transcriberen, waarom ze zijn gekozen en wat er nu draait."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Welke modellen je vergaderingen transcriberen, waarom ze zijn gekozen en wat er nu draait.",
+  "Automatic": "Automatisch",
+  "Notes model": "Notitiemodel",
+  "Picked by the speed check on this computer.": "Gekozen door de snelheidstest op deze computer.",
+  "Used from the next recording or transcription.": "Gebruikt vanaf de volgende opname of transcriptie."
 }

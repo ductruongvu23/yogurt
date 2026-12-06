@@ -28,6 +28,8 @@ export type Settings = { theme?: 'light' | 'dark'; language?: string; /** what t
   asr?: string
   /** a meeting was in a language Parakeet doesn't cover: the bigger whisper for this computer is kept (and fetched where it is missing) */
   asrWhisperWanted?: boolean
+  /** the whisper model the person picked on a meeting (file name in models/asr); none: picked by the speed check */
+  asrModel?: string
   /** meetings the small whisper read while the bigger one was still downloading: read again from their recordings once it is in (asr/reread.ts) */
   asrReread?: string[]
   /** Windows and Linux: the notes engine found the graphics card with Vulkan, not its default (CUDA) build (#32) */

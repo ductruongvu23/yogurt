@@ -1005,5 +1005,9 @@
   "Models in use": "Használt modellek",
   "Running now": "Most fut",
   "Reads a minute of speech in {seconds} s on this computer.": "Egy perc beszédet {seconds} mp alatt olvas be ezen a számítógépen.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "Mely modellek írják át a megbeszéléseidet, miért ezeket választotta, és mi fut most."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Mely modellek írják át a megbeszéléseidet, miért ezeket választotta, és mi fut most.",
+  "Automatic": "Automatikus",
+  "Notes model": "Jegyzetmodell",
+  "Picked by the speed check on this computer.": "A sebességteszt választja ki ezen a számítógépen.",
+  "Used from the next recording or transcription.": "A következő felvételtől vagy átírástól használja."
 }

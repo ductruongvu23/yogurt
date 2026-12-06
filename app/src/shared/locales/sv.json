@@ -1029,5 +1029,9 @@
   "Models in use": "Modeller som används",
   "Running now": "Körs nu",
   "Reads a minute of speech in {seconds} s on this computer.": "Läser en minut tal på {seconds} s på den här datorn.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "Vilka modeller som transkriberar dina möten, varför de valdes och vad som körs nu."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Vilka modeller som transkriberar dina möten, varför de valdes och vad som körs nu.",
+  "Automatic": "Automatiskt",
+  "Notes model": "Anteckningsmodell",
+  "Picked by the speed check on this computer.": "Väljs av hastighetstestet på den här datorn.",
+  "Used from the next recording or transcription.": "Används från nästa inspelning eller transkribering."
 }

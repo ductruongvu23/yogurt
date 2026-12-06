@@ -1070,5 +1070,9 @@
   "Models in use": "Používané modely",
   "Running now": "Právě běží",
   "Reads a minute of speech in {seconds} s on this computer.": "Minutu řeči přečte na tomto počítači za {seconds} s.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "Které modely přepisují vaše schůzky, proč byly vybrány a co právě běží."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Které modely přepisují vaše schůzky, proč byly vybrány a co právě běží.",
+  "Automatic": "Automaticky",
+  "Notes model": "Model poznámek",
+  "Picked by the speed check on this computer.": "Vybírá ho test rychlosti na tomto počítači.",
+  "Used from the next recording or transcription.": "Použije se od příštího nahrávání nebo přepisu."
 }

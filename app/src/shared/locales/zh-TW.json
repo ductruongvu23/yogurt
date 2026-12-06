@@ -972,5 +972,9 @@
   "Models in use": "使用中的模型",
   "Running now": "正在執行",
   "Reads a minute of speech in {seconds} s on this computer.": "在這台電腦上讀取一分鐘語音需要 {seconds} 秒。",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "哪些模型在轉寫你的會議、為何選擇它們，以及現在正在執行什麼。"
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "哪些模型在轉寫你的會議、為何選擇它們，以及現在正在執行什麼。",
+  "Automatic": "自動",
+  "Notes model": "筆記模型",
+  "Picked by the speed check on this computer.": "由這台電腦上的速度檢測選擇。",
+  "Used from the next recording or transcription.": "從下一次錄音或轉寫開始使用。"
 }

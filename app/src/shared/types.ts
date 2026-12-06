@@ -50,6 +50,10 @@ export type YogurtApi = {
     list(): Promise<ModelInventory>
     /** the speech models picked and the speech servers running */
     asr(): Promise<AsrStatus>
+    /** pick the whisper model by file name, or null for the speed check's; false: not a model that is there */
+    choose(file: string | null): Promise<boolean>
+    /** the speech servers, the notes model and the app, with what each uses now */
+    usage(): Promise<ProcessUse[]>
     remove(id: string): Promise<RemoveModelResult>
   }
   setup: {
@@ -586,11 +590,17 @@ export type McpStatus = { enabled: boolean; changes: boolean; clients: string[];
 export type UpdateStatus = { version: string; available: boolean; on: boolean; state: 'idle' | 'checking' | 'latest' | 'downloading' | 'ready' | 'error'; next?: string; dismissed?: boolean }
 
 /** the speech models setup picked (file names; null: none) and the speech servers running now, for settings */
+/** one process doing Yogurt's work and what it uses now; the numbers are missing where they cannot be read */
+export type ProcessUse = { kind: 'whisper' | 'parakeet' | 'lid' | 'notes' | 'app'; name: string; model?: string; pid: number; ramMb?: number; cpu?: number | null; gpuMb?: number | null; gpu?: number | null }
+
 export type AsrStatus = {
   picked: { whisper?: string | null; parakeet?: string | null; lid?: string | null }
   /** meetings or saved recordings being transcribed */
   meetings: number
   /** by file name: the model's name, what it does here (an i18n key), its time over a clip's length on this computer */
   about?: Record<string, { name: string; purpose: string; rtf: number | null }>
+  /** whisper models that can be picked (file names), and the one picked; null: the speed check's */
+  choices?: string[]
+  choice?: string | null
   servers: Array<{ slot: 'whisper' | 'parakeet' | 'lid'; program: string; model: string; running: boolean; pid: number | null; device: string | null; cpuOnly: boolean; cpuRtf: number | null }>
 }

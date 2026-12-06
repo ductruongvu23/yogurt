@@ -1020,5 +1020,9 @@
   "Models in use": "Mga model na ginagamit",
   "Running now": "Tumatakbo ngayon",
   "Reads a minute of speech in {seconds} s on this computer.": "Nababasa ang isang minuto ng pananalita sa loob ng {seconds} s sa computer na ito.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "Kung aling mga model ang nagta-transcribe ng mga meeting mo, bakit pinili ang mga ito, at ano ang tumatakbo ngayon."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Kung aling mga model ang nagta-transcribe ng mga meeting mo, bakit pinili ang mga ito, at ano ang tumatakbo ngayon.",
+  "Automatic": "Awtomatiko",
+  "Notes model": "Model ng notes",
+  "Picked by the speed check on this computer.": "Pinipili ng speed check sa computer na ito.",
+  "Used from the next recording or transcription.": "Gagamitin mula sa susunod na recording o transcription."
 }

@@ -1048,5 +1048,9 @@
   "Models in use": "Modele folosite",
   "Running now": "Rulează acum",
   "Reads a minute of speech in {seconds} s on this computer.": "Citește un minut de vorbire în {seconds} s pe acest computer.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "Ce modele transcriu întâlnirile tale, de ce au fost alese și ce rulează acum."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Ce modele transcriu întâlnirile tale, de ce au fost alese și ce rulează acum.",
+  "Automatic": "Automat",
+  "Notes model": "Model de notițe",
+  "Picked by the speed check on this computer.": "Ales de testul de viteză pe acest computer.",
+  "Used from the next recording or transcription.": "Folosit de la următoarea înregistrare sau transcriere."
 }

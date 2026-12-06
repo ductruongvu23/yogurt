@@ -972,5 +972,9 @@
   "Models in use": "Mô hình đang dùng",
   "Running now": "Đang chạy",
   "Reads a minute of speech in {seconds} s on this computer.": "Máy này đọc một phút lời nói trong {seconds} giây.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "Mô hình nào chép lời cuộc họp của bạn, vì sao được chọn, và những gì đang chạy."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Mô hình nào chép lời cuộc họp của bạn, vì sao được chọn, và những gì đang chạy.",
+  "Automatic": "Tự động",
+  "Notes model": "Mô hình ghi chú",
+  "Picked by the speed check on this computer.": "Do bài đo tốc độ trên máy này chọn.",
+  "Used from the next recording or transcription.": "Áp dụng từ lần ghi âm hoặc chép lời tiếp theo."
 }

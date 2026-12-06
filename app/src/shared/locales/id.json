@@ -972,5 +972,9 @@
   "Models in use": "Model yang dipakai",
   "Running now": "Berjalan sekarang",
   "Reads a minute of speech in {seconds} s on this computer.": "Membaca satu menit ucapan dalam {seconds} dtk di komputer ini.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "Model mana yang mentranskripsi rapat Anda, mengapa dipilih, dan apa yang sedang berjalan."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Model mana yang mentranskripsi rapat Anda, mengapa dipilih, dan apa yang sedang berjalan.",
+  "Automatic": "Otomatis",
+  "Notes model": "Model catatan",
+  "Picked by the speed check on this computer.": "Dipilih oleh uji kecepatan di komputer ini.",
+  "Used from the next recording or transcription.": "Dipakai mulai rekaman atau transkripsi berikutnya."
 }

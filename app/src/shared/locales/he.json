@@ -1041,5 +1041,9 @@
   "Models in use": "מודלים בשימוש",
   "Running now": "פועל עכשיו",
   "Reads a minute of speech in {seconds} s on this computer.": "קורא דקה של דיבור ב-{seconds} שנ׳ במחשב הזה.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "אילו מודלים מתמללים את הפגישות שלך, למה הם נבחרו ומה פועל עכשיו."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "אילו מודלים מתמללים את הפגישות שלך, למה הם נבחרו ומה פועל עכשיו.",
+  "Automatic": "אוטומטי",
+  "Notes model": "מודל הסיכומים",
+  "Picked by the speed check on this computer.": "נבחר בבדיקת המהירות במחשב הזה.",
+  "Used from the next recording or transcription.": "ישמש מההקלטה או התמלול הבאים."
 }

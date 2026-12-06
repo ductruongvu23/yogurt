@@ -972,5 +972,9 @@
   "Models in use": "使用中のモデル",
   "Running now": "実行中",
   "Reads a minute of speech in {seconds} s on this computer.": "このコンピュータでは1分間の音声を{seconds}秒で読み取ります。",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "会議を文字起こしするモデル、それが選ばれた理由、いま動いているもの。"
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "会議を文字起こしするモデル、それが選ばれた理由、いま動いているもの。",
+  "Automatic": "自動",
+  "Notes model": "メモ用モデル",
+  "Picked by the speed check on this computer.": "このコンピュータの速度チェックで選ばれます。",
+  "Used from the next recording or transcription.": "次の録音または文字起こしから使われます。"
 }

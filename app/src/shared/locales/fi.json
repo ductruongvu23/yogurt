@@ -1035,5 +1035,9 @@
   "Models in use": "Käytössä olevat mallit",
   "Running now": "Käynnissä nyt",
   "Reads a minute of speech in {seconds} s on this computer.": "Lukee minuutin puhetta {seconds} sekunnissa tällä tietokoneella.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "Mitkä mallit litteroivat kokouksesi, miksi ne valittiin ja mikä on nyt käynnissä."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Mitkä mallit litteroivat kokouksesi, miksi ne valittiin ja mikä on nyt käynnissä.",
+  "Automatic": "Automaattinen",
+  "Notes model": "Muistiinpanomalli",
+  "Picked by the speed check on this computer.": "Nopeustesti valitsee sen tällä tietokoneella.",
+  "Used from the next recording or transcription.": "Käytetään seuraavasta tallennuksesta tai litteroinnista alkaen."
 }

@@ -52,6 +52,7 @@ import { createMedia } from './media'
 import { createTray, linuxTrayHost } from './tray'
 import { trayWindowEnd } from './trayMenu'
 import { asrFor, SetupController } from './setup'
+import { createUsage } from './asr/usage'
 import { fakeMeasure, fakeParakeetMeasure, fakeParakeetTry, measureParakeet, measureSpeed, speedClipPath, speedStore, stopTiming } from './asr/speedCheck'
 import { killStale, parakeetServerPath, vadModelPath, whisperServerPath } from './asr/server'
 import { asrKillSwitch, needsWhisper } from './asr/parakeet'
@@ -119,7 +120,7 @@ import { askSources } from './companion/handlers'
 import { hookCompanion } from './companion/ipc'
 import { companionWanted } from './companion/gate'
 import { copyFile, mkdir, rename } from 'node:fs/promises'
-import type { RecordingIndicator, NoteSaveResult, StartResult } from '../shared/types'
+import type { ProcessUse, RecordingIndicator, NoteSaveResult, StartResult } from '../shared/types'
 
 // the transcript's player streams each meeting's audio from here; seeking needs stream support (before ready)
 protocol.registerSchemesAsPrivileged([{ scheme: AUDIO_SCHEME, privileges: { standard: true, secure: true, stream: true } }])
@@ -818,9 +819,11 @@ app.whenReady().then(() => {
   // meetings are read with a better one from the recording after they end (#107)
   let rereads: ReturnType<typeof createRereads> | undefined
   const asrNow = () => { const i = setup.installed(); return i && asrFor(i, spokenSetting(loadSettings(settingsFile))) }
+  // the whisper the person picked on a meeting, while its file is there and checked; else the speed check's
+  const chosenAsr = () => { const f = loadSettings(settingsFile).asrModel, path = f && join(modelsFolder(), 'asr', f); return path && existsSync(path + '.ok') ? path : undefined }
   // Abort notes before any recording path can warm speech (including capture restarts and Resume).
   onMeetingStart(() => queue.recordingChanged())
-  hookTranscription({ store, modelPath: () => asrNow()?.path, smallerModels: () => setup.installed()?.smallerAsr ?? [],
+  hookTranscription({ store, modelPath: () => chosenAsr() ?? asrNow()?.path, smallerModels: () => setup.installed()?.smallerAsr ?? [],
     beforeLoad: () => queue.beforeSpeech(),
     // Parakeet for the languages it covers, once it is downloaded and checked (whisper reads everything until then, and with the kill switch)
     parakeet: () => { const i = setup.installed(); return i?.parakeet && i.lid && !parakeetOff() ? { model: i.parakeet, lid: i.lid } : undefined },
@@ -835,7 +838,7 @@ app.whenReady().then(() => {
       setup.wantWhisper()
     },
     // the speed check's findings: whisper on the processor (faster there than on built-in graphics), or after the meeting
-    cpuOnly: () => !!asrNow()?.cpu, afterMeeting: () => !!asrNow()?.afterMeeting, send: (seg) => {
+    cpuOnly: () => !chosenAsr() && !!asrNow()?.cpu, afterMeeting: () => !!asrNow()?.afterMeeting, send: (seg) => {
     const order = seg.track === 'them' && seg.speaker ? store.speakerOrder(seg.meetingId, seg.speaker) : []
     const colored = { ...seg, speakerColor: speakerColor(seg.track, seg.speaker, order) }
     win?.webContents.send('transcript:segment', colored); sendWidgetTranscript('transcript:segment', colored)
@@ -931,7 +934,26 @@ app.whenReady().then(() => {
     const speed = speedStore(speedFile()).load()
     const about = Object.fromEntries(modelFiles(catalog, setup.installed(), !!parakeetOff()).filter(f => f.file.startsWith('asr'))
       .map(f => [basename(f.file), { name: f.name, purpose: f.purpose, rtf: (f.id === catalog.parakeet?.id ? speed?.parakeet : speed?.rtf[f.id] ?? speed?.cpuRtf?.[f.id]) ?? null }]))
-    return { ...asrStatus(), about }
+    const choices = Object.keys(about).filter(f => f !== basename(setup.installed()?.parakeet ?? '') && existsSync(join(modelsFolder(), 'asr', f + '.ok')))
+    return { ...asrStatus(), about, choices, choice: chosenAsr() ? loadSettings(settingsFile).asrModel ?? null : null }
+  })
+  // null: back to the speed check's pick. Read when the next meeting or transcription starts.
+  ipcMain.handle('models:choose', (e, file: unknown) => {
+    if (e.sender !== win?.webContents || (file !== null && (typeof file !== 'string' || basename(file) !== file || !existsSync(join(modelsFolder(), 'asr', file + '.ok'))))) return false
+    updateSettings(settingsFile, { asrModel: file ?? undefined }); return true
+  })
+  const usage = createUsage()
+  app.on('will-quit', () => usage.stop())
+  // the speech servers, the notes model and the app itself, with what each uses now (Windows)
+  ipcMain.handle('models:usage', async () => {
+    const notes = model.loaded()
+    const procs: ProcessUse[] = [
+      ...asrStatus().servers.filter(s => s.running && s.pid).map(s => ({ kind: s.slot, name: s.program, model: s.model, pid: s.pid! })),
+      ...app.getAppMetrics().filter(m => m.type === 'Browser' || (m.type === 'Utility' && m.name === 'Yogurt Notes'))
+        .map(m => m.type === 'Browser' ? { kind: 'app' as const, name: 'Yogurt', pid: m.pid } : { kind: 'notes' as const, name: m.name!, model: notes ? basename(notes) : undefined, pid: m.pid }),
+    ]
+    const use = await usage.read(procs.map(p => p.pid))
+    return procs.map(p => ({ ...p, ...use[p.pid] }))
   })
   ipcMain.handle('models:remove', (event, id: unknown) => event.sender === win?.webContents ? modelStorage.remove(id) : 'failed')
   ipcMain.handle('setup:remove-upgrade', () => setup.removeUpgrade(remove => queue.enqueue(async () => {

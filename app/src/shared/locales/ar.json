@@ -1084,5 +1084,9 @@
   "Models in use": "النماذج المستخدمة",
   "Running now": "قيد التشغيل الآن",
   "Reads a minute of speech in {seconds} s on this computer.": "يقرأ دقيقة من الكلام في {seconds} ث على هذا الكمبيوتر.",
-  "Which models transcribe your meetings, why they were picked, and what is running now.": "النماذج التي تنسخ اجتماعاتك، وسبب اختيارها، وما يعمل الآن."
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "النماذج التي تنسخ اجتماعاتك، وسبب اختيارها، وما يعمل الآن.",
+  "Automatic": "تلقائي",
+  "Notes model": "نموذج الملاحظات",
+  "Picked by the speed check on this computer.": "يختاره اختبار السرعة على هذا الكمبيوتر.",
+  "Used from the next recording or transcription.": "يُستخدم من التسجيل أو النسخ التالي."
 }
