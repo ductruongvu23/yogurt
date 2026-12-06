@@ -962,5 +962,12 @@
   "Speakers": "發言者",
   "Words": "字數",
   "Talk time": "發言時間",
-  "Timeline": "時間軸"
+  "Timeline": "時間軸",
+  "Speech engines": "語音引擎",
+  "Main speech model": "主要語音模型",
+  "Language detection": "語言偵測",
+  "Running": "執行中",
+  "Processor": "處理器",
+  "Graphics card": "顯示卡",
+  "No speech engine is running right now.": "目前沒有正在執行的語音引擎。"
 }

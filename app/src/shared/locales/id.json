@@ -962,5 +962,12 @@
   "Speakers": "Pembicara",
   "Words": "Kata",
   "Talk time": "Waktu bicara",
-  "Timeline": "Linimasa"
+  "Timeline": "Linimasa",
+  "Speech engines": "Mesin ucapan",
+  "Main speech model": "Model ucapan utama",
+  "Language detection": "Deteksi bahasa",
+  "Running": "Berjalan",
+  "Processor": "Prosesor",
+  "Graphics card": "Kartu grafis",
+  "No speech engine is running right now.": "Tidak ada mesin ucapan yang berjalan saat ini."
 }

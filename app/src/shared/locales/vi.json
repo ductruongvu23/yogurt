@@ -962,5 +962,12 @@
   "Speakers": "Người nói",
   "Words": "Số từ",
   "Talk time": "Thời gian nói",
-  "Timeline": "Dòng thời gian"
+  "Timeline": "Dòng thời gian",
+  "Speech engines": "Trình chép lời",
+  "Main speech model": "Mô hình chép lời chính",
+  "Language detection": "Nhận diện ngôn ngữ",
+  "Running": "Đang chạy",
+  "Processor": "Bộ xử lý (CPU)",
+  "Graphics card": "Card đồ họa (GPU)",
+  "No speech engine is running right now.": "Hiện không có trình chép lời nào đang chạy."
 }

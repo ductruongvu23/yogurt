@@ -48,6 +48,8 @@ export type YogurtApi = {
   phone: boolean
   models: {
     list(): Promise<ModelInventory>
+    /** the speech models picked and the speech servers running */
+    asr(): Promise<AsrStatus>
     remove(id: string): Promise<RemoveModelResult>
   }
   setup: {
@@ -582,3 +584,11 @@ export type ConversationSummary = { id: string; title: string; updatedAt: number
 export type McpStatus = { enabled: boolean; changes: boolean; clients: string[]; command: string }
 /** Settings → Updates. available: this build updates itself (not in development or a preview); next: the version found */
 export type UpdateStatus = { version: string; available: boolean; on: boolean; state: 'idle' | 'checking' | 'latest' | 'downloading' | 'ready' | 'error'; next?: string; dismissed?: boolean }
+
+/** the speech models setup picked (file names; null: none) and the speech servers running now, for settings */
+export type AsrStatus = {
+  picked: { whisper?: string | null; parakeet?: string | null; lid?: string | null }
+  /** meetings or saved recordings being transcribed */
+  meetings: number
+  servers: Array<{ slot: 'whisper' | 'parakeet' | 'lid'; program: string; model: string; running: boolean; pid: number | null; device: string | null; cpuOnly: boolean; cpuRtf: number | null }>
+}

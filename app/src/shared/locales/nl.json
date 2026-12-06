@@ -1019,5 +1019,12 @@
   "Speakers": "Sprekers",
   "Words": "Woorden",
   "Talk time": "Spreektijd",
-  "Timeline": "Tijdlijn"
+  "Timeline": "Tijdlijn",
+  "Speech engines": "Spraakengines",
+  "Main speech model": "Hoofdspraakmodel",
+  "Language detection": "Taaldetectie",
+  "Running": "Actief",
+  "Processor": "Processor",
+  "Graphics card": "Videokaart",
+  "No speech engine is running right now.": "Er draait nu geen spraakengine."
 }

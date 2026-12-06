@@ -1040,5 +1040,12 @@
   "Speakers": "Interlocutori",
   "Words": "Parole",
   "Talk time": "Tempo di parola",
-  "Timeline": "Sequenza temporale"
+  "Timeline": "Sequenza temporale",
+  "Speech engines": "Motori vocali",
+  "Main speech model": "Modello vocale principale",
+  "Language detection": "Rilevamento della lingua",
+  "Running": "In esecuzione",
+  "Processor": "Processore",
+  "Graphics card": "Scheda grafica",
+  "No speech engine is running right now.": "Nessun motore vocale è in esecuzione ora."
 }

@@ -962,5 +962,12 @@
   "Speakers": "발언자",
   "Words": "단어 수",
   "Talk time": "발언 시간",
-  "Timeline": "타임라인"
+  "Timeline": "타임라인",
+  "Speech engines": "음성 엔진",
+  "Main speech model": "기본 음성 모델",
+  "Language detection": "언어 감지",
+  "Running": "실행 중",
+  "Processor": "프로세서",
+  "Graphics card": "그래픽 카드",
+  "No speech engine is running right now.": "지금 실행 중인 음성 엔진이 없습니다."
 }

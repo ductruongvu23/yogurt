@@ -1010,5 +1010,12 @@
   "Speakers": "Mga nagsalita",
   "Words": "Mga salita",
   "Talk time": "Oras ng pagsasalita",
-  "Timeline": "Timeline"
+  "Timeline": "Timeline",
+  "Speech engines": "Mga speech engine",
+  "Main speech model": "Pangunahing speech model",
+  "Language detection": "Pagtukoy ng wika",
+  "Running": "Tumatakbo",
+  "Processor": "Processor",
+  "Graphics card": "Graphics card",
+  "No speech engine is running right now.": "Walang speech engine na tumatakbo ngayon."
 }

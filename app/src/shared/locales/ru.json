@@ -1057,5 +1057,12 @@
   "Speakers": "Говорящие",
   "Words": "Слова",
   "Talk time": "Время речи",
-  "Timeline": "Хронология"
+  "Timeline": "Хронология",
+  "Speech engines": "Речевые движки",
+  "Main speech model": "Основная речевая модель",
+  "Language detection": "Определение языка",
+  "Running": "Работает",
+  "Processor": "Процессор",
+  "Graphics card": "Видеокарта",
+  "No speech engine is running right now.": "Сейчас не работает ни один речевой движок."
 }

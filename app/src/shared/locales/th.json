@@ -962,5 +962,12 @@
   "Speakers": "ผู้พูด",
   "Words": "คำ",
   "Talk time": "เวลาพูด",
-  "Timeline": "ไทม์ไลน์"
+  "Timeline": "ไทม์ไลน์",
+  "Speech engines": "เอนจินเสียงพูด",
+  "Main speech model": "โมเดลเสียงพูดหลัก",
+  "Language detection": "การตรวจจับภาษา",
+  "Running": "กำลังทำงาน",
+  "Processor": "โปรเซสเซอร์",
+  "Graphics card": "การ์ดจอ",
+  "No speech engine is running right now.": "ขณะนี้ไม่มีเอนจินเสียงพูดทำงานอยู่"
 }

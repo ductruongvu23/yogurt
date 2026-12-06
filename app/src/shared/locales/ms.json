@@ -962,5 +962,12 @@
   "Speakers": "Penutur",
   "Words": "Perkataan",
   "Talk time": "Masa bercakap",
-  "Timeline": "Garis masa"
+  "Timeline": "Garis masa",
+  "Speech engines": "Enjin pertuturan",
+  "Main speech model": "Model pertuturan utama",
+  "Language detection": "Pengesanan bahasa",
+  "Running": "Sedang berjalan",
+  "Processor": "Pemproses",
+  "Graphics card": "Kad grafik",
+  "No speech engine is running right now.": "Tiada enjin pertuturan yang berjalan sekarang."
 }

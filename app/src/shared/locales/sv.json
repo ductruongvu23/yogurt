@@ -1019,5 +1019,12 @@
   "Speakers": "Talare",
   "Words": "Ord",
   "Talk time": "Taltid",
-  "Timeline": "Tidslinje"
+  "Timeline": "Tidslinje",
+  "Speech engines": "Talmotorer",
+  "Main speech model": "Huvudtalmodell",
+  "Language detection": "Språkigenkänning",
+  "Running": "Körs",
+  "Processor": "Processor",
+  "Graphics card": "Grafikkort",
+  "No speech engine is running right now.": "Ingen talmotor körs just nu."
 }

@@ -17,7 +17,7 @@ import { clipStart, hearsClip } from './speedCheck'
 import { createTranscriber, type Line, type Target, type Transcribe } from './transcribe'
 import { engineFor, parakeetCovers } from './parakeet'
 import { meetingWords, respell, whisperPrompt } from '../vocab'
-import type { TranscriptPartial } from '../../shared/types'
+import type { AsrStatus, TranscriptPartial } from '../../shared/types'
 import { hasVoice, type Chunk } from './chunker'
 import { MicInput } from './micInput'
 
@@ -121,6 +121,17 @@ let parakeetTrouble: string | null = null
 /** for tests */
 export const forgetParakeetTrouble = (): void => { parakeetTrouble = null }
 const servers = new Map<Slot, { srv: WhisperServer; key: string }>()
+/** the models setup picked, for the status in settings */
+let picked: () => AsrStatus['picked'] = () => ({})
+/** which models are picked and which speech servers run, on what (settings shows it) */
+export function asrStatus(): AsrStatus {
+  const name = (f?: string) => (f ? basename(f) : null)
+  return {
+    picked: picked(),
+    meetings: sessions.size,
+    servers: [...servers.entries()].map(([slot, { srv }]) => ({ slot, program: srv.name ?? 'whisper-server', model: name(srv.model) ?? '', running: !!srv.running, pid: srv.pid ?? null, device: srv.device ?? null, cpuOnly: !!srv.cpuOnly, cpuRtf: srv.cpuRtf ?? null })),
+  }
+}
 const sessions = new Map<string, Session>()
 let deferredInput: { id: string; live: NonNullable<Session['live']> } | undefined
 /** Unknown, stale or paused input is not evidence that a conversation ended. */
@@ -255,6 +266,7 @@ export function hookTranscription(p: {
   /** the meeting's folder, where the mic without echo is kept for listening back (#166); none: not kept */
   meetingDir?: (meetingId: string) => string
 }): () => void {
+  picked = () => { const pk = p.parakeet?.(); const f = (x?: string) => (x ? basename(x) : null); return { whisper: f(p.modelPath()), parakeet: f(pk?.model), lid: pk && pk.lid !== p.modelPath() ? f(pk.lid) : null } }
   idleMs = p.serverIdleMs ?? SERVER_IDLE_MS
   // the echo canceller is ready long before the first meeting: the mic's copy of their voice goes before whisper reads it
   void loadAec3()

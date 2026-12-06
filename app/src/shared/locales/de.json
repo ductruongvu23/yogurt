@@ -1019,5 +1019,12 @@
   "Speakers": "Sprechende",
   "Words": "Wörter",
   "Talk time": "Redezeit",
-  "Timeline": "Zeitachse"
+  "Timeline": "Zeitachse",
+  "Speech engines": "Sprach-Engines",
+  "Main speech model": "Haupt-Sprachmodell",
+  "Language detection": "Spracherkennung",
+  "Running": "Läuft",
+  "Processor": "Prozessor",
+  "Graphics card": "Grafikkarte",
+  "No speech engine is running right now.": "Gerade läuft keine Sprach-Engine."
 }

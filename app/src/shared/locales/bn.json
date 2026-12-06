@@ -995,5 +995,12 @@
   "Speakers": "বক্তা",
   "Words": "শব্দ",
   "Talk time": "কথা বলার সময়",
-  "Timeline": "সময়রেখা"
+  "Timeline": "সময়রেখা",
+  "Speech engines": "স্পিচ ইঞ্জিন",
+  "Main speech model": "প্রধান স্পিচ মডেল",
+  "Language detection": "ভাষা শনাক্তকরণ",
+  "Running": "চলছে",
+  "Processor": "প্রসেসর",
+  "Graphics card": "গ্রাফিক্স কার্ড",
+  "No speech engine is running right now.": "এই মুহূর্তে কোনো স্পিচ ইঞ্জিন চলছে না।"
 }

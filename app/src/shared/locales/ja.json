@@ -962,5 +962,12 @@
   "Speakers": "話者",
   "Words": "単語数",
   "Talk time": "発言時間",
-  "Timeline": "タイムライン"
+  "Timeline": "タイムライン",
+  "Speech engines": "音声エンジン",
+  "Main speech model": "メインの音声モデル",
+  "Language detection": "言語の検出",
+  "Running": "実行中",
+  "Processor": "プロセッサ",
+  "Graphics card": "グラフィックカード",
+  "No speech engine is running right now.": "現在実行中の音声エンジンはありません。"
 }

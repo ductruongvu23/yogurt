@@ -1037,5 +1037,12 @@
   "Speakers": "Falantes",
   "Words": "Palavras",
   "Talk time": "Tempo de fala",
-  "Timeline": "Linha do tempo"
+  "Timeline": "Linha do tempo",
+  "Speech engines": "Mecanismos de fala",
+  "Main speech model": "Modelo de fala principal",
+  "Language detection": "Detecção de idioma",
+  "Running": "Em execução",
+  "Processor": "Processador",
+  "Graphics card": "Placa de vídeo",
+  "No speech engine is running right now.": "Nenhum mecanismo de fala está em execução agora."
 }

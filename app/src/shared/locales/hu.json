@@ -995,5 +995,12 @@
   "Speakers": "Felszólalók",
   "Words": "Szavak",
   "Talk time": "Beszédidő",
-  "Timeline": "Idővonal"
+  "Timeline": "Idővonal",
+  "Speech engines": "Beszédmotorok",
+  "Main speech model": "Fő beszédmodell",
+  "Language detection": "Nyelvfelismerés",
+  "Running": "Fut",
+  "Processor": "Processzor",
+  "Graphics card": "Videokártya",
+  "No speech engine is running right now.": "Jelenleg egyik beszédmotor sem fut."
 }

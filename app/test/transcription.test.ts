@@ -6,7 +6,7 @@ import { EventEmitter } from 'node:events'
 import { PassThrough } from 'node:stream'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { Capture, encodeFrame, hookCapture, setMicMuted, setRecordingPaused, recordingFinished, type CaptureProc } from '../src/main/capture'
-import { liveSilentMs, hookTranscription, transcribeRecorded, settleTranscription, transcriptPartials, speechLocaleFor, spokenChanged, stopTranscriptionServer, transcribing, releaseIdleSpeech } from '../src/main/asr'
+import { asrStatus, liveSilentMs, hookTranscription, transcribeRecorded, settleTranscription, transcriptPartials, speechLocaleFor, spokenChanged, stopTranscriptionServer, transcribing, releaseIdleSpeech } from '../src/main/asr'
 import type { Spoken } from '../src/shared/spoken'
 import type { TranscriptPartial } from '../src/shared/types'
 import { openStore, type Meeting, type Store } from '../src/main/store'
@@ -582,6 +582,23 @@ describe('when whisper cannot keep up', () => {
     expect(h.warns).not.toContain('live-paused')
     expect(made.find((x) => x.model === '/base.bin')?.timed).toBe(1)
     expect(store.segments(m.id).map((x) => x.startMs).sort((a, b) => a - b)).toEqual([500, 4000])
+    restore()
+  })
+
+  it('settings sees the picked models and the servers running, on what', async () => {
+    const restore = quietly()
+    const make = (model: string) => ({ name: model === '/pk.bin' ? 'parakeet-server' : 'whisper-server', model, running: true, pid: 42, device: model === '/turbo.bin' ? 'Vulkan0' : null, cpuOnly: model !== '/turbo.bin', cpuRtf: null,
+      url: async () => 'http://127.0.0.1:1', resetBudget: () => {}, gpuAgain: () => false, timeoutMs: () => 30_000, timed: () => {}, tooSlow: false, slow: () => {},
+      wedged: async () => 'http://127.0.0.1:1', alive: async () => true, kill: () => {}, stop: async () => {} }) as unknown as import('../src/main/asr/server').WhisperServer
+    const h = hooks(make, [], true, false, { model: '/pk.bin', lid: '/base.bin' }, 'multi')
+    const m = meeting()
+    h.begin(m)
+    const s = asrStatus()
+    expect(s.picked).toEqual({ whisper: 'turbo.bin', parakeet: 'pk.bin', lid: 'base.bin' })
+    expect(s.meetings).toBe(1)
+    expect(s.servers.find((x) => x.slot === 'whisper')).toMatchObject({ program: 'whisper-server', model: 'turbo.bin', running: true, device: 'Vulkan0', cpuOnly: false, pid: 42 })
+    expect(s.servers.find((x) => x.slot === 'parakeet')).toMatchObject({ program: 'parakeet-server', cpuOnly: true })
+    await h.end(m)
     restore()
   })
 

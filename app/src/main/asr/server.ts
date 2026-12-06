@@ -131,6 +131,8 @@ export function createWhisperServer(o: Opts) {
   /** the program's name in the log and in errors */
   const name = o.engine === 'parakeet' ? 'parakeet-server' : 'whisper-server'
   let child: ChildProcess | null = null
+  /** the backend whisper said it took (Vulkan0, CPU…), for the status in settings */
+  let device: string | null = null
   let starting: Promise<string> | null = null
   let address: string | null = null
   let launches = 0
@@ -181,6 +183,7 @@ export function createWhisperServer(o: Opts) {
     launches++
     child = p
     died = false
+    device = null
     if (o.pidFile && p.pid) writeFileSync(o.pidFile, String(p.pid))
     let err = ''
     // which graphics card whisper took goes in the log (on a computer with two, it says if it took the right one)
@@ -188,7 +191,7 @@ export function createWhisperServer(o: Opts) {
     p.stderr?.on('data', (d: Buffer) => {
       err = (err + d.toString()).slice(-2000)
       const dev = !told && err.match(/(?:whisper|parakeet)_backend_init_gpu: using (\S+) backend/)?.[1]
-      if (dev) { told = true; console.info('ASR', `${name} runs on ${dev}`) }
+      if (dev) { told = true; device = dev; console.info('ASR', `${name} runs on ${dev}`) }
     })
     const gone = new Promise<never>((_, reject) => {
       p.once('error', (e) => reject(new Error(`${name} could not start: ${e.message}`)))
@@ -230,7 +233,10 @@ export function createWhisperServer(o: Opts) {
   }
 
   const self = {
+    name, model: o.model,
     get running() { return !!child && !!address },
+    get pid(): number | null { return child?.pid ?? null },
+    get device(): string | null { return device },
     /** how many times the program has been started */
     get launches() { return launches },
     /** it runs without the graphics card from now on (gpuFallback) */

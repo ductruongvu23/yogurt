@@ -1074,5 +1074,12 @@
   "Speakers": "المتحدثون",
   "Words": "الكلمات",
   "Talk time": "وقت التحدث",
-  "Timeline": "المخطط الزمني"
+  "Timeline": "المخطط الزمني",
+  "Speech engines": "محركات الكلام",
+  "Main speech model": "نموذج الكلام الرئيسي",
+  "Language detection": "اكتشاف اللغة",
+  "Running": "قيد التشغيل",
+  "Processor": "المعالج",
+  "Graphics card": "بطاقة الرسومات",
+  "No speech engine is running right now.": "لا يعمل أي محرك كلام الآن."
 }

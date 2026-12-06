@@ -1060,5 +1060,12 @@
   "Speakers": "Mluvčí",
   "Words": "Slova",
   "Talk time": "Doba mluvení",
-  "Timeline": "Časová osa"
+  "Timeline": "Časová osa",
+  "Speech engines": "Řečové moduly",
+  "Main speech model": "Hlavní řečový model",
+  "Language detection": "Rozpoznání jazyka",
+  "Running": "Běží",
+  "Processor": "Procesor",
+  "Graphics card": "Grafická karta",
+  "No speech engine is running right now.": "Momentálně neběží žádný řečový modul."
 }

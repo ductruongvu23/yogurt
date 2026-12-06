@@ -1065,5 +1065,12 @@
   "Speakers": "Mówcy",
   "Words": "Słowa",
   "Talk time": "Czas mówienia",
-  "Timeline": "Oś czasu"
+  "Timeline": "Oś czasu",
+  "Speech engines": "Silniki mowy",
+  "Main speech model": "Główny model mowy",
+  "Language detection": "Wykrywanie języka",
+  "Running": "Działa",
+  "Processor": "Procesor",
+  "Graphics card": "Karta graficzna",
+  "No speech engine is running right now.": "Obecnie nie działa żaden silnik mowy."
 }

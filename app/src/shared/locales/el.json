@@ -1022,5 +1022,12 @@
   "Speakers": "Ομιλητές",
   "Words": "Λέξεις",
   "Talk time": "Χρόνος ομιλίας",
-  "Timeline": "Χρονολόγιο"
+  "Timeline": "Χρονολόγιο",
+  "Speech engines": "Μηχανές ομιλίας",
+  "Main speech model": "Κύριο μοντέλο ομιλίας",
+  "Language detection": "Ανίχνευση γλώσσας",
+  "Running": "Εκτελείται",
+  "Processor": "Επεξεργαστής",
+  "Graphics card": "Κάρτα γραφικών",
+  "No speech engine is running right now.": "Καμία μηχανή ομιλίας δεν εκτελείται αυτή τη στιγμή."
 }

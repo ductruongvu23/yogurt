@@ -1031,5 +1031,12 @@
   "Speakers": "דוברים",
   "Words": "מילים",
   "Talk time": "זמן דיבור",
-  "Timeline": "ציר זמן"
+  "Timeline": "ציר זמן",
+  "Speech engines": "מנועי דיבור",
+  "Main speech model": "מודל הדיבור הראשי",
+  "Language detection": "זיהוי שפה",
+  "Running": "פועל",
+  "Processor": "מעבד",
+  "Graphics card": "כרטיס גרפי",
+  "No speech engine is running right now.": "אין כרגע מנוע דיבור שפועל."
 }

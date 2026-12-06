@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { language, t } from '../../../shared/i18n'
 import type { LocalModel, ModelBlock, ModelInventory } from '../../../shared/models'
+import type { AsrStatus } from '../../../shared/types'
 import { notesPercent } from '../notesSetup'
 import { LoadingContent } from './LoadingContent'
 import { Modal, ModalClose } from './Modal'
@@ -69,7 +70,44 @@ export function ModelsSettings() {
       setInventory(current => current && { models: current.models.filter(m => m.id !== confirming.id), bytes: current.bytes - confirming.bytes })
       setSelected(undefined)
     }} />}
+    <SpeechStatus />
   </section>
+}
+
+const SLOT_LABEL = { whisper: () => t('Main speech model'), parakeet: () => 'Parakeet', lid: () => t('Language detection') } as const
+
+/** which speech models are picked and which speech servers run now, on what: polled while settings is open */
+function SpeechStatus() {
+  const [status, setStatus] = useState<AsrStatus>()
+  useEffect(() => {
+    let stopped = false, timer: ReturnType<typeof setTimeout>
+    const refresh = async () => {
+      try { const next = await window.yogurt.models.asr(); if (!stopped) setStatus(next) } catch { /* shown as nothing running */ }
+      finally { if (!stopped) timer = setTimeout(() => void refresh(), 1000) }
+    }
+    void refresh()
+    return () => { stopped = true; clearTimeout(timer) }
+  }, [])
+  if (!status) return null
+  const picked = (['whisper', 'parakeet', 'lid'] as const).filter(slot => status.picked[slot])
+  const running = status.servers.filter(s => s.running)
+  return <div data-testid="settings-speech-status">
+    <h3 className="settings-section-heading">{t('Speech engines')}</h3>
+    <div className="settings-group">
+      {picked.map(slot => <div key={slot} className="settings-row" data-testid={`speech-picked-${slot}`}>
+        <div className="settings-row-copy">
+          <p className="settings-label">{SLOT_LABEL[slot]()}</p>
+          <p className="settings-description settings-model-size">{status.picked[slot]}</p>
+        </div>
+      </div>)}
+      {running.length ? running.map(s => <div key={s.slot} className="settings-row" data-testid={`speech-running-${s.slot}`}>
+        <div className="settings-row-copy">
+          <p className="settings-label">{t('Running')} · {s.program}</p>
+          <p className="settings-description settings-model-size">{[s.model, s.cpuOnly ? t('Processor') : `${t('Graphics card')}${s.device ? ` (${s.device})` : ''}`, s.pid ? `PID ${s.pid}` : '', s.cpuRtf ? `${s.cpuRtf.toFixed(2)}×` : ''].filter(Boolean).join(' · ')}</p>
+        </div>
+      </div>) : <p className="settings-row settings-description">{t('No speech engine is running right now.')}</p>}
+    </div>
+  </div>
 }
 
 function RemoveModel({ model, onCancel, onRemoved }: { model: LocalModel; onCancel(): void; onRemoved(): void }) {

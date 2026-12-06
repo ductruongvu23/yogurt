@@ -17,6 +17,7 @@ const api: YogurtApi = {
   phone: phoneCompanionOn(process.env),
   models: {
     list: () => ipcRenderer.invoke('models:list'),
+    asr: () => ipcRenderer.invoke('models:asr'),
     remove: id => ipcRenderer.invoke('models:remove', id),
   },
   setup: {

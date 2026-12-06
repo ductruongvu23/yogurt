@@ -1038,5 +1038,12 @@
   "Speakers": "Vorbitori",
   "Words": "Cuvinte",
   "Talk time": "Timp de vorbire",
-  "Timeline": "Cronologie"
+  "Timeline": "Cronologie",
+  "Speech engines": "Motoare de vorbire",
+  "Main speech model": "Model principal de vorbire",
+  "Language detection": "Detectarea limbii",
+  "Running": "Rulează",
+  "Processor": "Procesor",
+  "Graphics card": "Placă grafică",
+  "No speech engine is running right now.": "Niciun motor de vorbire nu rulează acum."
 }

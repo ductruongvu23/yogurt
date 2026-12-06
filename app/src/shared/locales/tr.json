@@ -995,5 +995,12 @@
   "Speakers": "Konuşmacılar",
   "Words": "Kelimeler",
   "Talk time": "Konuşma süresi",
-  "Timeline": "Zaman çizelgesi"
+  "Timeline": "Zaman çizelgesi",
+  "Speech engines": "Konuşma motorları",
+  "Main speech model": "Ana konuşma modeli",
+  "Language detection": "Dil algılama",
+  "Running": "Çalışıyor",
+  "Processor": "İşlemci",
+  "Graphics card": "Ekran kartı",
+  "No speech engine is running right now.": "Şu anda çalışan konuşma motoru yok."
 }

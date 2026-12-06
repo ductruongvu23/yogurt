@@ -1025,5 +1025,12 @@
   "Speakers": "Puhujat",
   "Words": "Sanat",
   "Talk time": "Puheaika",
-  "Timeline": "Aikajana"
+  "Timeline": "Aikajana",
+  "Speech engines": "Puhemoottorit",
+  "Main speech model": "Ensisijainen puhemalli",
+  "Language detection": "Kielen tunnistus",
+  "Running": "Käynnissä",
+  "Processor": "Suoritin",
+  "Graphics card": "Näytönohjain",
+  "No speech engine is running right now.": "Yksikään puhemoottori ei ole nyt käynnissä."
 }
