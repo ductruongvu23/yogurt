@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fileNameFor, shareTarget, toClipboard, toMarkdownFile, toPlainText, transcriptDoc } from '../src/shared/exportNotes'
+import { escHtml, fileNameFor, notesHtml, shareTarget, toClipboard, toMarkdownFile, toPlainText, transcriptDoc, transcriptHtml } from '../src/shared/exportNotes'
 import { language, setLanguage } from '../src/shared/i18n'
 import { docToMd } from '../src/shared/markdown'
 import type { Meeting, Segment } from '../src/shared/types'
@@ -125,5 +125,24 @@ describe('shareTarget: what is copied is what is shown', () => {
   it('copies the enhanced notes when they are done', () => expect(shareTarget('enhanced', 'done')).toEqual({ side: 'enhanced', writing: false, fellBack: false }))
   it('keeps a previous Enhanced result as the copy/export target when its rewrite failed', () => {
     expect(shareTarget('enhanced', 'failed', true)).toEqual({ side: 'enhanced', writing: false, fellBack: false })
+  })
+})
+
+describe('HTML for the PDF report', () => {
+  it('names a PDF file with its extension and keeps .md by default', () => {
+    expect(fileNameFor('Sync', 0, 'pdf')).toMatch(/\.pdf$/)
+    expect(fileNameFor('Sync', 0)).toMatch(/\.md$/)
+  })
+  it('turns notes into HTML without the marks and escapes their text', () => {
+    const html = notesHtml('## Plan\n- <mine>x</mine> & <b>')
+    expect(html).toContain('<h2>Plan</h2>')
+    expect(html).not.toContain('<mine>')
+    expect(html).toContain('&amp;')
+    expect(escHtml('<a & "b">')).toBe('&lt;a &amp; &quot;b&quot;&gt;')
+  })
+  it('turns a transcript into HTML with names and times', () => {
+    const html = transcriptHtml([seg('me', 0, 'hi')])
+    expect(html).toContain('hi')
+    expect(html).toContain('(0:00)')
   })
 })

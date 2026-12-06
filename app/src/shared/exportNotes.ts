@@ -53,7 +53,7 @@ export const toPlainText = (md: string): string => docText(mdToDoc(md))
 
 // ---------- HTML ----------
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 function inlineHtml(nodes: PMNode[]): string {
   return nodes.map((n) => {
@@ -92,6 +92,12 @@ function docHtml(doc: PMNode): string {
 
 const recordedWith = (app: string) => t('Recorded with {app}', { app })
 const siteName = new URL(projectWebsite).hostname
+
+/** Notes as HTML for a page of its own (the PDF report); the person's marks, like the clipboard, become plain words */
+export const notesHtml = (md: string): string => docHtml(mdToDoc(md))
+/** A transcript as HTML, the same turns the Markdown file has */
+export const transcriptHtml = (lines: Segment[]): string => docHtml(transcriptDoc(lines))
+export const escHtml = esc
 
 /** What goes on the clipboard for these notes: both formats, so the place pasted into takes the one it likes */
 export function toClipboard(md: string, includeCredit = false): { text: string; html: string } {
@@ -158,14 +164,14 @@ export function toMarkdownFile(meeting: Meeting, notes: string, segments: Segmen
   return out.join('\n\n') + '\n'
 }
 
-/** "<title> <day>.md" with nothing a file name cannot hold; never a hidden file or a very long one */
-export function fileNameFor(title: string, startedAt: number): string {
+/** "<title> <day>.<ext>" with nothing a file name cannot hold; never a hidden file or a very long one */
+export function fileNameFor(title: string, startedAt: number, ext = 'md'): string {
   const d = new Date(startedAt)
   const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
   const clean = title.replace(/[\\/:*?"<>|\u0000-\u001f]/g, ' ').replace(/\s+/g, ' ').trim().replace(/^\.+|\.+$/g, '').trim()
   // cut by whole characters, never through an emoji
   const short = Array.from(clean).slice(0, 80).join('').trim()
-  return `${short || t('Meeting')} ${day}.md`
+  return `${short || t('Meeting')} ${day}.${ext}`
 }
 
 /**
