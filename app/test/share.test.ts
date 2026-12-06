@@ -8,14 +8,23 @@ const handlers = new Map<string, (...a: unknown[]) => unknown>()
 const written: Array<Record<string, string>> = []
 const shareMenus: unknown[] = []
 const popup = vi.fn()
-const state = { clipboardFails: false, dialog: { canceled: false, filePath: '/tmp/x.md' } as { canceled: boolean; filePath?: string } }
+const state = { clipboardFails: false, dialog: { canceled: false, filePath: '/tmp/x.md' } as { canceled: boolean; filePath?: string }, dialogOpts: undefined as unknown, print: 'ok' as 'ok' | 'throw' | 'hang' }
+const windows: Array<{ loaded?: string; destroyed: boolean }> = []
 vi.mock('electron', () => ({
   app: { getPath: () => '/docs' },
   ipcMain: { handle: (c: string, f: (...a: unknown[]) => unknown) => { handlers.set(c, f) } },
   ShareMenu: class { constructor(item: unknown) { shareMenus.push(item) } popup = popup },
   ClipboardItem: class { constructor(public items: Record<string, string>) {} },
   clipboard: { write: async (items: Array<{ items: Record<string, string> }>) => { if (state.clipboardFails) throw new Error('no'); written.push(items[0].items) } },
-  dialog: { showSaveDialog: async () => state.dialog },
+  dialog: { showSaveDialog: async (...a: unknown[]) => { state.dialogOpts = a.at(-1); return state.dialog } },
+  BrowserWindow: class {
+    rec: { loaded?: string; destroyed: boolean } = { destroyed: false }
+    constructor() { windows.push(this.rec) }
+    loadFile = async (f: string) => { this.rec.loaded = f }
+    isDestroyed = () => this.rec.destroyed
+    destroy = () => { this.rec.destroyed = true }
+    webContents = { printToPDF: () => state.print === 'ok' ? Promise.resolve(Buffer.from('%PDF-1.7 test')) : state.print === 'throw' ? Promise.reject(new Error('print')) : new Promise(() => {}) }
+  },
 }))
 vi.mock('node:fs/promises', async (original) => {
   const actual = await original<typeof import('node:fs/promises')>()
@@ -23,7 +32,7 @@ vi.mock('node:fs/promises', async (original) => {
 })
 
 import type { Segment } from '../src/shared/types'
-import { hookShare } from '../src/main/share'
+import { hookShare, PRINT_TIMEOUT_MS } from '../src/main/share'
 
 const meeting = { id: 'm', title: 'Sync', startedAt: 0, endedAt: null, eventId: null, app: null, attendees: [], state: 'done', language: null }
 let segments: Segment[] = []
@@ -42,7 +51,7 @@ beforeEach(() => {
   includeCredit = true
   segments = []
   dir = mkdtempSync(join(tmpdir(), 'yogurt-share-test-'))
-  handlers.clear(); written.length = 0; state.clipboardFails = false; state.dialog = { canceled: false, filePath: join(dir, 'notes.md') }
+  handlers.clear(); written.length = 0; windows.length = 0; state.print = 'ok'; state.clipboardFails = false; state.dialog = { canceled: false, filePath: join(dir, 'notes.md') }
   store.notes = () => ({ mine: 'my line', enhanced: null, edited: false })
   hookShare({ store: store as never, includeRecordingCredit: () => includeCredit, window: () => undefined })
 })
@@ -182,5 +191,51 @@ describe('share:save', () => {
     expect(await call('share:save', 'nope', 'mine')).toBe('failed')
     expect(await call('share:save', 7, 'mine')).toBe('failed')
     expect(writeFile).not.toHaveBeenCalled()
+  })
+})
+
+describe('share:save-pdf', () => {
+  beforeEach(() => { state.dialog = { canceled: false, filePath: join(dir, 'x.pdf') } })
+  afterEach(() => vi.useRealTimers())
+  it('writes the PDF where the dialog says and leaves no temporary files', async () => {
+    segments = [{ id: 1, meetingId: 'm', track: 'me', startMs: 0, endMs: 1000, text: 'Spoken words.', speaker: null }]
+    expect(await call('share:save-pdf', 'm', 'mine')).toBe('saved')
+    expect(readFileSync(state.dialog.filePath!, 'utf8')).toMatch(/^%PDF-/)
+    expect(readdirSync(dir)).toEqual(['x.pdf'])
+    expect(windows).toHaveLength(1)
+    expect(windows[0].destroyed).toBe(true)
+    expect(windows[0].loaded).toMatch(/report\.html$/)
+  })
+  it('asks for a PDF file only', async () => {
+    await call('share:save-pdf', 'm', 'mine')
+    const opts = state.dialogOpts as { filters: unknown; defaultPath: string }
+    expect(opts.filters).toEqual([{ name: 'PDF', extensions: ['pdf'] }])
+    expect(opts.defaultPath).toMatch(/\.pdf$/)
+  })
+  it('cancel writes nothing and opens no window', async () => {
+    state.dialog = { canceled: true }
+    expect(await call('share:save-pdf', 'm', 'mine')).toBe('cancelled')
+    expect(windows).toHaveLength(0)
+  })
+  it('a failed print keeps the earlier file and closes the window', async () => {
+    writeFileSync(state.dialog.filePath!, 'earlier pdf')
+    state.print = 'throw'
+    expect(await call('share:save-pdf', 'm', 'mine')).toBe('failed')
+    expect(readFileSync(state.dialog.filePath!, 'utf8')).toBe('earlier pdf')
+    expect(readdirSync(dir)).toEqual(['x.pdf'])
+    expect(windows[0].destroyed).toBe(true)
+  })
+  it('gives up when printing never ends', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] })
+    state.print = 'hang'
+    const saving = call('share:save-pdf', 'm', 'mine')
+    await vi.waitFor(() => expect(windows[0]?.loaded).toBeTruthy())
+    await vi.advanceTimersByTimeAsync(PRINT_TIMEOUT_MS)
+    expect(await saving).toBe('failed')
+    expect(windows[0].destroyed).toBe(true)
+  })
+  it('an unknown meeting fails', async () => {
+    expect(await call('share:save-pdf', 'nope', 'mine')).toBe('failed')
+    expect(await call('share:save-pdf', 7, 'mine')).toBe('failed')
   })
 })
