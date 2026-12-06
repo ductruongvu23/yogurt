@@ -1050,5 +1050,15 @@
   "Previous page": "Předchozí stránka",
   "Next page": "Další stránka",
   "Clear {filter}": "Vymazat {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Uložit zprávu PDF…",
+  "Export PDF report": "Exportovat zprávu PDF",
+  "Others": "Ostatní",
+  "No transcript": "Žádný přepis",
+  "Duration": "Délka",
+  "Attendees": "Účastníci",
+  "Speakers": "Mluvčí",
+  "Words": "Slova",
+  "Talk time": "Doba mluvení",
+  "Timeline": "Časová osa"
 }

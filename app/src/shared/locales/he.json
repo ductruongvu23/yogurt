@@ -1021,5 +1021,15 @@
   "Previous page": "העמוד הקודם",
   "Next page": "העמוד הבא",
   "Clear {filter}": "ניקוי {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "שמירת דוח PDF…",
+  "Export PDF report": "ייצוא דוח PDF",
+  "Others": "אחרים",
+  "No transcript": "אין תמלול",
+  "Duration": "משך",
+  "Attendees": "משתתפים",
+  "Speakers": "דוברים",
+  "Words": "מילים",
+  "Talk time": "זמן דיבור",
+  "Timeline": "ציר זמן"
 }

@@ -1064,5 +1064,15 @@
   "Previous page": "الصفحة السابقة",
   "Next page": "الصفحة التالية",
   "Clear {filter}": "مسح {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "حفظ تقرير PDF…",
+  "Export PDF report": "تصدير تقرير PDF",
+  "Others": "آخرون",
+  "No transcript": "لا يوجد نص مكتوب",
+  "Duration": "المدة",
+  "Attendees": "الحضور",
+  "Speakers": "المتحدثون",
+  "Words": "الكلمات",
+  "Talk time": "وقت التحدث",
+  "Timeline": "المخطط الزمني"
 }

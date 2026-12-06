@@ -1015,5 +1015,15 @@
   "Previous page": "Edellinen sivu",
   "Next page": "Seuraava sivu",
   "Clear {filter}": "Tyhjennä {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Tallenna PDF-raportti…",
+  "Export PDF report": "Vie PDF-raportti",
+  "Others": "Muut",
+  "No transcript": "Ei litterointia",
+  "Duration": "Kesto",
+  "Attendees": "Osallistujat",
+  "Speakers": "Puhujat",
+  "Words": "Sanat",
+  "Talk time": "Puheaika",
+  "Timeline": "Aikajana"
 }

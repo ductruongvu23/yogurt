@@ -985,5 +985,15 @@
   "Previous page": "Előző oldal",
   "Next page": "Következő oldal",
   "Clear {filter}": "{filter} törlése",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "PDF-jelentés mentése…",
+  "Export PDF report": "PDF-jelentés exportálása",
+  "Others": "Mások",
+  "No transcript": "Nincs átirat",
+  "Duration": "Időtartam",
+  "Attendees": "Résztvevők",
+  "Speakers": "Felszólalók",
+  "Words": "Szavak",
+  "Talk time": "Beszédidő",
+  "Timeline": "Idővonal"
 }

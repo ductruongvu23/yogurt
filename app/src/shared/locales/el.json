@@ -1012,5 +1012,15 @@
   "Previous page": "Προηγούμενη σελίδα",
   "Next page": "Επόμενη σελίδα",
   "Clear {filter}": "Εκκαθάριση {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Αποθήκευση αναφοράς PDF…",
+  "Export PDF report": "Εξαγωγή αναφοράς PDF",
+  "Others": "Άλλοι",
+  "No transcript": "Δεν υπάρχει απομαγνητοφώνηση",
+  "Duration": "Διάρκεια",
+  "Attendees": "Συμμετέχοντες",
+  "Speakers": "Ομιλητές",
+  "Words": "Λέξεις",
+  "Talk time": "Χρόνος ομιλίας",
+  "Timeline": "Χρονολόγιο"
 }

@@ -1000,5 +1000,15 @@
   "Previous page": "Nakaraang pahina",
   "Next page": "Susunod na pahina",
   "Clear {filter}": "I-clear ang {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "I-save ang PDF report…",
+  "Export PDF report": "I-export ang PDF report",
+  "Others": "Iba pa",
+  "No transcript": "Walang transcript",
+  "Duration": "Tagal",
+  "Attendees": "Mga dumalo",
+  "Speakers": "Mga nagsalita",
+  "Words": "Mga salita",
+  "Talk time": "Oras ng pagsasalita",
+  "Timeline": "Timeline"
 }

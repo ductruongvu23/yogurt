@@ -1009,5 +1009,15 @@
   "Previous page": "Vorherige Seite",
   "Next page": "Nächste Seite",
   "Clear {filter}": "{filter} löschen",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "PDF-Bericht speichern…",
+  "Export PDF report": "PDF-Bericht exportieren",
+  "Others": "Andere",
+  "No transcript": "Kein Transkript",
+  "Duration": "Dauer",
+  "Attendees": "Teilnehmende",
+  "Speakers": "Sprechende",
+  "Words": "Wörter",
+  "Talk time": "Redezeit",
+  "Timeline": "Zeitachse"
 }

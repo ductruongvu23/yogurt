@@ -1009,5 +1009,15 @@
   "Previous page": "Föregående sida",
   "Next page": "Nästa sida",
   "Clear {filter}": "Rensa {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Spara PDF-rapport…",
+  "Export PDF report": "Exportera PDF-rapport",
+  "Others": "Övriga",
+  "No transcript": "Ingen transkription",
+  "Duration": "Längd",
+  "Attendees": "Deltagare",
+  "Speakers": "Talare",
+  "Words": "Ord",
+  "Talk time": "Taltid",
+  "Timeline": "Tidslinje"
 }

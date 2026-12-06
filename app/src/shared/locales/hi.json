@@ -994,5 +994,15 @@
   "Previous page": "पिछला पृष्ठ",
   "Next page": "अगला पृष्ठ",
   "Clear {filter}": "{filter} साफ़ करें",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "PDF रिपोर्ट सहेजें…",
+  "Export PDF report": "PDF रिपोर्ट निर्यात करें",
+  "Others": "अन्य",
+  "No transcript": "कोई ट्रांसक्रिप्ट नहीं",
+  "Duration": "अवधि",
+  "Attendees": "प्रतिभागी",
+  "Speakers": "वक्ता",
+  "Words": "शब्द",
+  "Talk time": "बोलने का समय",
+  "Timeline": "समयरेखा"
 }

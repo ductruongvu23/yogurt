@@ -952,5 +952,15 @@
   "Previous page": "이전 페이지",
   "Next page": "다음 페이지",
   "Clear {filter}": "{filter} 지우기",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "PDF 보고서 저장…",
+  "Export PDF report": "PDF 보고서 내보내기",
+  "Others": "기타",
+  "No transcript": "대화록 없음",
+  "Duration": "시간",
+  "Attendees": "참석자",
+  "Speakers": "발언자",
+  "Words": "단어 수",
+  "Talk time": "발언 시간",
+  "Timeline": "타임라인"
 }

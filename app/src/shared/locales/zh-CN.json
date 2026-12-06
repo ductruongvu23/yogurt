@@ -952,5 +952,15 @@
   "Previous page": "上一页",
   "Next page": "下一页",
   "Clear {filter}": "清除{filter}",
-  "{label}: {value}": "{label}：{value}"
+  "{label}: {value}": "{label}：{value}",
+  "Save PDF report…": "保存 PDF 报告…",
+  "Export PDF report": "导出 PDF 报告",
+  "Others": "其他",
+  "No transcript": "无转录",
+  "Duration": "时长",
+  "Attendees": "参会者",
+  "Speakers": "发言人",
+  "Words": "字数",
+  "Talk time": "发言时长",
+  "Timeline": "时间线"
 }

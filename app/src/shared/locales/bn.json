@@ -985,5 +985,15 @@
   "Previous page": "আগের পৃষ্ঠা",
   "Next page": "পরের পৃষ্ঠা",
   "Clear {filter}": "{filter} মুছুন",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "PDF রিপোর্ট সংরক্ষণ করুন…",
+  "Export PDF report": "PDF রিপোর্ট রপ্তানি করুন",
+  "Others": "অন্যান্য",
+  "No transcript": "কোনো ট্রান্সক্রিপ্ট নেই",
+  "Duration": "সময়কাল",
+  "Attendees": "অংশগ্রহণকারী",
+  "Speakers": "বক্তা",
+  "Words": "শব্দ",
+  "Talk time": "কথা বলার সময়",
+  "Timeline": "সময়রেখা"
 }

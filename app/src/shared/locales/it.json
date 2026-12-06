@@ -1030,5 +1030,15 @@
   "Previous page": "Pagina precedente",
   "Next page": "Pagina successiva",
   "Clear {filter}": "Cancella {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Salva report PDF…",
+  "Export PDF report": "Esporta report PDF",
+  "Others": "Altri",
+  "No transcript": "Nessuna trascrizione",
+  "Duration": "Durata",
+  "Attendees": "Partecipanti",
+  "Speakers": "Interlocutori",
+  "Words": "Parole",
+  "Talk time": "Tempo di parola",
+  "Timeline": "Sequenza temporale"
 }

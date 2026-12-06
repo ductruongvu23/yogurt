@@ -1047,5 +1047,15 @@
   "Previous page": "Предыдущая страница",
   "Next page": "Следующая страница",
   "Clear {filter}": "Очистить {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Сохранить PDF-отчёт…",
+  "Export PDF report": "Экспортировать PDF-отчёт",
+  "Others": "Другие",
+  "No transcript": "Нет расшифровки",
+  "Duration": "Длительность",
+  "Attendees": "Участники",
+  "Speakers": "Говорящие",
+  "Words": "Слова",
+  "Talk time": "Время речи",
+  "Timeline": "Хронология"
 }

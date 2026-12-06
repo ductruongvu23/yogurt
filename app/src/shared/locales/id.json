@@ -952,5 +952,15 @@
   "Previous page": "Halaman sebelumnya",
   "Next page": "Halaman berikutnya",
   "Clear {filter}": "Hapus {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Simpan laporan PDF…",
+  "Export PDF report": "Ekspor laporan PDF",
+  "Others": "Lainnya",
+  "No transcript": "Tidak ada transkrip",
+  "Duration": "Durasi",
+  "Attendees": "Peserta",
+  "Speakers": "Pembicara",
+  "Words": "Kata",
+  "Talk time": "Waktu bicara",
+  "Timeline": "Linimasa"
 }

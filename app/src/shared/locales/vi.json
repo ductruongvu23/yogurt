@@ -952,5 +952,15 @@
   "Previous page": "Trang trước",
   "Next page": "Trang sau",
   "Clear {filter}": "Xóa {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Lưu báo cáo PDF…",
+  "Export PDF report": "Xuất báo cáo PDF",
+  "Others": "Người khác",
+  "No transcript": "Không có bản chép lời",
+  "Duration": "Thời lượng",
+  "Attendees": "Người tham dự",
+  "Speakers": "Người nói",
+  "Words": "Số từ",
+  "Talk time": "Thời gian nói",
+  "Timeline": "Dòng thời gian"
 }

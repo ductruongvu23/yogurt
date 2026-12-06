@@ -952,5 +952,15 @@
   "Previous page": "前のページ",
   "Next page": "次のページ",
   "Clear {filter}": "{filter}をクリア",
-  "{label}: {value}": "{label}：{value}"
+  "{label}: {value}": "{label}：{value}",
+  "Save PDF report…": "PDFレポートを保存…",
+  "Export PDF report": "PDFレポートを書き出す",
+  "Others": "その他",
+  "No transcript": "文字起こしなし",
+  "Duration": "時間",
+  "Attendees": "参加者",
+  "Speakers": "話者",
+  "Words": "単語数",
+  "Talk time": "発言時間",
+  "Timeline": "タイムライン"
 }

@@ -952,5 +952,15 @@
   "Previous page": "Halaman sebelumnya",
   "Next page": "Halaman seterusnya",
   "Clear {filter}": "Kosongkan {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Simpan laporan PDF…",
+  "Export PDF report": "Eksport laporan PDF",
+  "Others": "Lain-lain",
+  "No transcript": "Tiada transkrip",
+  "Duration": "Tempoh",
+  "Attendees": "Peserta",
+  "Speakers": "Penutur",
+  "Words": "Perkataan",
+  "Talk time": "Masa bercakap",
+  "Timeline": "Garis masa"
 }

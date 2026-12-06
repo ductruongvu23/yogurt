@@ -1009,5 +1009,15 @@
   "Previous page": "Forrige side",
   "Next page": "Næste side",
   "Clear {filter}": "Ryd {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Gem PDF-rapport…",
+  "Export PDF report": "Eksportér PDF-rapport",
+  "Others": "Andre",
+  "No transcript": "Ingen transskription",
+  "Duration": "Varighed",
+  "Attendees": "Deltagere",
+  "Speakers": "Talere",
+  "Words": "Ord",
+  "Talk time": "Taletid",
+  "Timeline": "Tidslinje"
 }

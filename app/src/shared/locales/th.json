@@ -952,5 +952,15 @@
   "Previous page": "หน้าก่อนหน้า",
   "Next page": "หน้าถัดไป",
   "Clear {filter}": "ล้าง{filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "บันทึกรายงาน PDF…",
+  "Export PDF report": "ส่งออกรายงาน PDF",
+  "Others": "อื่นๆ",
+  "No transcript": "ไม่มีบันทึกคำพูด",
+  "Duration": "ระยะเวลา",
+  "Attendees": "ผู้เข้าร่วม",
+  "Speakers": "ผู้พูด",
+  "Words": "คำ",
+  "Talk time": "เวลาพูด",
+  "Timeline": "ไทม์ไลน์"
 }

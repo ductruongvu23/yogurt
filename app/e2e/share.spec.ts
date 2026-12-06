@@ -132,6 +132,20 @@ test('Save Markdown writes the title, notes and transcript to the file the save 
   } finally { await app.close() }
 })
 
+test('Save PDF report writes a PDF to the file the save step gives', async () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'yogurt-export-')), 'out.pdf')
+  const { app, page } = await launch({ YOGURT_EXPORT_PATH: file })
+  try {
+    await finished(app, page)
+    await page.getByTestId('share-button').click()
+    await page.getByTestId('share-export-pdf').click()
+    await expect(page.getByTestId('share-said')).toHaveText('Saved', { timeout: 30_000 })
+    const pdf = readFileSync(file)
+    expect(pdf.subarray(0, 5).toString()).toBe('%PDF-')
+    expect(pdf.length).toBeGreaterThan(10_000)
+  } finally { await app.close() }
+})
+
 test('while the notes are still being written, copy and export do nothing and say so', async () => {
   const file = join(mkdtempSync(join(tmpdir(), 'yogurt-export-')), 'out.md')
   const { app, page } = await launch({ YOGURT_EXPORT_PATH: file, YOGURT_FAKE_LLM_MS: '500' })

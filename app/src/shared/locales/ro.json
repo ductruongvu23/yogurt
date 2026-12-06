@@ -1028,5 +1028,15 @@
   "Previous page": "Pagina anterioară",
   "Next page": "Pagina următoare",
   "Clear {filter}": "Șterge {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Salvează raportul PDF…",
+  "Export PDF report": "Exportă raportul PDF",
+  "Others": "Alții",
+  "No transcript": "Nicio transcriere",
+  "Duration": "Durată",
+  "Attendees": "Participanți",
+  "Speakers": "Vorbitori",
+  "Words": "Cuvinte",
+  "Talk time": "Timp de vorbire",
+  "Timeline": "Cronologie"
 }

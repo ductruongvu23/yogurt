@@ -40,11 +40,11 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
       r === 'failed' ? 'error' : r === 'nothing' ? 'notice' : 'copied')
   }, [id, shown, status, hasEnhanced, beforeUse, say])
   const exporting = useRef(false)
-  const save = async (retry = false) => {
+  const save = async (kind: 'md' | 'pdf', retry = false) => {
     if (exporting.current) return
-    const toastId = 'share-export-error-' + id
+    const toastId = `share-export-error-${kind}-${id}`
     toasts.close(toastId)
-    const failed = (message: string) => retryToast(toastId, message, 'share-export-retry', () => save(true), 'share-export-error')
+    const failed = (message: string) => retryToast(toastId, message, 'share-export-retry', () => save(kind, true), 'share-export-error')
     setSaid(undefined)
     if (writing) { say(t('Still generating your summary')); return }
     exporting.current = true
@@ -57,7 +57,7 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
           return
         }
       }
-      const r = await window.yogurt.share.save(id, side)
+      const r = await (kind === 'pdf' ? window.yogurt.share.savePdf(id, side) : window.yogurt.share.save(id, side))
       if (r === 'saved') say(fellBack ? t('Saved your notes') : t('Saved'), 'saved')
       else if (r === 'failed') failed(t("Couldn't save the file"))
     } catch { failed(t("Couldn't save the file")) }
@@ -126,8 +126,11 @@ export function ShareMenu({ id, shown, status, hasEnhanced, beforeUse }: { id: s
             <Copy size={15} aria-hidden="true" className="flex-none text-muted" />{t('Copy transcript')}
           </button>
           <div role="separator" className="meeting-menu-divider" />
-          <button ref={(el) => { items.current[3] = el }} role="menuitem" data-testid="share-export" onClick={() => run(() => void save())} className={row}>
+          <button ref={(el) => { items.current[3] = el }} role="menuitem" data-testid="share-export" onClick={() => run(() => void save('md'))} className={row}>
             <FileDown size={15} aria-hidden="true" className="text-muted" />{t('Save Markdown…')}
+          </button>
+          <button ref={(el) => { items.current[4] = el }} role="menuitem" data-testid="share-export-pdf" onClick={() => run(() => void save('pdf'))} className={row}>
+            <FileDown size={15} aria-hidden="true" className="text-muted" />{t('Save PDF report…')}
           </button>
         </div>
       )}

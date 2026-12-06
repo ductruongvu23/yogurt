@@ -1047,5 +1047,15 @@
   "Previous page": "Попередня сторінка",
   "Next page": "Наступна сторінка",
   "Clear {filter}": "Очистити {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Зберегти PDF-звіт…",
+  "Export PDF report": "Експортувати PDF-звіт",
+  "Others": "Інші",
+  "No transcript": "Немає транскрипції",
+  "Duration": "Тривалість",
+  "Attendees": "Учасники",
+  "Speakers": "Мовці",
+  "Words": "Слова",
+  "Talk time": "Час мовлення",
+  "Timeline": "Хронологія"
 }

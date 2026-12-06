@@ -985,5 +985,15 @@
   "Previous page": "Önceki sayfa",
   "Next page": "Sonraki sayfa",
   "Clear {filter}": "{filter} temizle",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "PDF raporunu kaydet…",
+  "Export PDF report": "PDF raporunu dışa aktar",
+  "Others": "Diğerleri",
+  "No transcript": "Döküm yok",
+  "Duration": "Süre",
+  "Attendees": "Katılımcılar",
+  "Speakers": "Konuşmacılar",
+  "Words": "Kelimeler",
+  "Talk time": "Konuşma süresi",
+  "Timeline": "Zaman çizelgesi"
 }

@@ -1055,5 +1055,15 @@
   "Previous page": "Poprzednia strona",
   "Next page": "Następna strona",
   "Clear {filter}": "Wyczyść {filter}",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "Zapisz raport PDF…",
+  "Export PDF report": "Eksportuj raport PDF",
+  "Others": "Inni",
+  "No transcript": "Brak transkrypcji",
+  "Duration": "Czas trwania",
+  "Attendees": "Uczestnicy",
+  "Speakers": "Mówcy",
+  "Words": "Słowa",
+  "Talk time": "Czas mówienia",
+  "Timeline": "Oś czasu"
 }

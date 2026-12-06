@@ -1009,5 +1009,15 @@
   "Previous page": "Vorige pagina",
   "Next page": "Volgende pagina",
   "Clear {filter}": "{filter} wissen",
-  "{label}: {value}": "{label}: {value}"
+  "{label}: {value}": "{label}: {value}",
+  "Save PDF report…": "PDF-rapport opslaan…",
+  "Export PDF report": "PDF-rapport exporteren",
+  "Others": "Anderen",
+  "No transcript": "Geen transcript",
+  "Duration": "Duur",
+  "Attendees": "Deelnemers",
+  "Speakers": "Sprekers",
+  "Words": "Woorden",
+  "Talk time": "Spreektijd",
+  "Timeline": "Tijdlijn"
 }
