@@ -230,7 +230,8 @@ export function createTranscriber(o: Opts): Transcribe {
   const pk = o.parakeet
   const readParakeet = pk && createParakeetReader(pk, { signal: o.signal, fetchFn: o.fetchFn })
   /** whisper that hears a track's language (and reads it meanwhile): the small one where there is one */
-  const hears: Target = pk?.lid ?? o
+  // handed off to whisper: the main whisper hears the language too
+  const hears = (): Target => (pk?.handedOff?.() ? o : pk?.lid ?? o)
   const watch = garbageWatch<Track>()
   /** tracks Parakeet could not read although their language was picked: whisper keeps them */
   const fell: Partial<Record<Track, boolean>> = {}
@@ -372,8 +373,8 @@ export function createTranscriber(o: Opts): Transcribe {
       else route(c.track, had)
     }
     // a partial neither locks the language nor counts towards it: the finished line does
-    if (opt?.partial) return (await call(c, had ?? 'auto', true, false, had ? o : hears)).lines
-    let r = await call(c, aside || !had ? 'auto' : had, false, true, aside || !had ? hears : o)
+    if (opt?.partial) return (await call(c, had ?? 'auto', true, false, had ? o : hears())).lines
+    let r = await call(c, aside || !had ? 'auto' : had, false, true, aside || !had ? hears() : o)
     if (pk && (aside || !had) && r.language !== 'auto' && r.text.trim()) {
       if (parakeetCovers(r.language) && !aside && r.prob >= MIN_LOCK_PROB) {
         // whisper clearly heard a language Parakeet covers: Parakeet's reading of the chunk is the better one, unless

@@ -357,6 +357,7 @@ export function hookTranscription(p: {
         /**
          * Parakeet on the processor slower than the audio, while whisper is on the graphics card (#217: a modest processor
          * beside an RTX 5070): whisper reads both tracks for the rest of the meeting instead of live transcription pausing.
+         * The small whisper that hears the language, on the processor and slowed (a saved recording read beside the meeting), too.
          */
         let handedOff = false
         const parakeetSlow = (why: string) => {
@@ -369,7 +370,7 @@ export function hookTranscription(p: {
         // parakeet-server that can't be brought back pauses nothing: the transcriber hands its chunks, then its track, to whisper
         const pkTarget = pkSrv && { ...beside(pkSrv, 'parakeet-server', parakeetSlow), recover: (reason: 'gone' | 'timeout', used?: string) => recoverer(pkSrv, { slow: () => { if (!later && pkSrv.tooSlow) parakeetSlow('parakeet-server on the processor is slower than the audio') } })(reason, used) }
         const parakeet = pkTarget && {
-          ...pkTarget, ...(lidSrv ? { lid: beside(lidSrv, 'whisper-server') } : {}), handedOff: () => handedOff,
+          ...pkTarget, ...(lidSrv ? { lid: beside(lidSrv, 'whisper-server', parakeetSlow) } : {}), handedOff: () => handedOff,
           onFailed: (f: { track: Track; error: unknown; never: boolean }) => {
             const why = f.error instanceof Error ? f.error.message : String(f.error)
             if (f.never && !parakeetTrouble) { parakeetTrouble = why; console.warn('ASR', `parakeet-server never answered in this meeting (${why}): the next meetings start on whisper, and it is tried again when Yogurt is next started`) }
