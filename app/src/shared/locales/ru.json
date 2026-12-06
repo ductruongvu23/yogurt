@@ -1071,5 +1071,7 @@
   "Automatic": "Автоматически",
   "Notes model": "Модель заметок",
   "Picked by the speed check on this computer.": "Выбирается проверкой скорости на этом компьютере.",
-  "Used from the next recording or transcription.": "Используется со следующей записи или расшифровки."
+  "Used from the next recording or transcription.": "Используется со следующей записи или расшифровки.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "Сжат меньше обычного large-v3: чуть точнее и почти так же быстр на видеокарте.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "Только вьетнамский, от VinAI: без пунктуации, числа словами, английские термины строчными, и может пропустить целый фрагмент."
 }

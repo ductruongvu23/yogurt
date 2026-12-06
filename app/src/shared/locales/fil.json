@@ -1024,5 +1024,7 @@
   "Automatic": "Awtomatiko",
   "Notes model": "Model ng notes",
   "Picked by the speed check on this computer.": "Pinipili ng speed check sa computer na ito.",
-  "Used from the next recording or transcription.": "Gagamitin mula sa susunod na recording o transcription."
+  "Used from the next recording or transcription.": "Gagamitin mula sa susunod na recording o transcription.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "Mas kaunti ang compression kaysa sa karaniwang large-v3: medyo mas tumpak, halos kasing-bilis sa graphics card.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "Vietnamese lang, gawa ng VinAI: walang bantas, nakasulat sa salita ang mga numero, maliit na titik ang mga salitang English, at puwedeng malaktawan ang isang buong bahagi."
 }

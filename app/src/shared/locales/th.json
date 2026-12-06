@@ -976,5 +976,7 @@
   "Automatic": "อัตโนมัติ",
   "Notes model": "โมเดลสรุปโน้ต",
   "Picked by the speed check on this computer.": "เลือกโดยการทดสอบความเร็วบนคอมพิวเตอร์เครื่องนี้",
-  "Used from the next recording or transcription.": "ใช้ตั้งแต่การบันทึกหรือการถอดความครั้งถัดไป"
+  "Used from the next recording or transcription.": "ใช้ตั้งแต่การบันทึกหรือการถอดความครั้งถัดไป",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "บีบอัดน้อยกว่า large-v3 ปกติ: แม่นยำขึ้นเล็กน้อย และเร็วพอ ๆ กันบนการ์ดจอ",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "ภาษาเวียดนามเท่านั้น โดย VinAI: ไม่มีเครื่องหมายวรรคตอน ตัวเลขเขียนเป็นคำ ศัพท์อังกฤษเป็นตัวพิมพ์เล็ก และอาจข้ามไปทั้งช่วง"
 }

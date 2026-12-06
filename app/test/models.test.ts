@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import type { Catalog, Hardware } from '@yogurt/picker'
 import catalogJson from '../../catalog/catalog.json'
-import { createModelStorage, modelFiles, modelsInUse, type ModelActivity } from '../src/main/models'
+import { createModelStorage, modelFiles, modelsInUse, type ModelActivity, HAND_PICKED_ASR } from '../src/main/models'
 import { SetupController, type Installed } from '../src/main/setup'
 import { fakeDownloadDeps } from '../src/main/fake'
 import { createNotesModel } from '../src/main/notes/model'
@@ -185,7 +185,8 @@ it('uses the approved summary copy and keeps a single search model and the one v
   expect(files.filter(m => m.file.startsWith('embed'))).toEqual([expect.objectContaining({ id: catalog.embedding.id, purpose: 'Helps you search across meetings.' })])
   // Parakeet, the search model, and the voice model of Tell speakers apart
   expect(files.filter(m => m.file.startsWith('voices'))).toEqual([expect.objectContaining({ id: catalog.voices!.id, purpose: 'Tells speakers apart after a meeting.' })])
-  expect(files).toHaveLength(catalog.asr.length + catalog.models.flatMap(m => m.builds).length + 3)
+  // and the whisper models picked only by hand
+  expect(files).toHaveLength(catalog.asr.length + HAND_PICKED_ASR.length + catalog.models.flatMap(m => m.builds).length + 3)
 })
 
 it('lists the voice model of Tell speakers apart by its name, in use while that is switched on and removable once it is off', () => {
@@ -210,5 +211,18 @@ it('lists the voice model of Tell speakers apart by its name, in use while that 
     const fetching = createModelStorage({ dir, catalog, activity: () => ({ inUse: [file], downloads: new Map([[file, 0.5]]), busy: false }) })
     expect(fetching.list().models[0]).toMatchObject({ id: voices.id, fraction: 0.5 })
     expect(fetching.remove(voices.id)).not.toBe('removed')
+  } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+it('lists a hand-picked whisper model by its name once its file and .ok are there, and not before', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'yogurt-models-hand-'))
+  try {
+    const pho = HAND_PICKED_ASR.find(m => m.id === 'phowhisper-large-q8_0')!
+    const storage = createModelStorage({ dir, catalog, activity: () => ({ inUse: [], downloads: new Map(), busy: false }) })
+    mkdirSync(join(dir, 'asr'), { recursive: true })
+    writeFileSync(join(dir, 'asr', pho.file), 'x')
+    expect(storage.list().models.map(m => m.id)).toEqual(['unfinished'])
+    writeFileSync(join(dir, 'asr', pho.file + '.ok'), pho.sha256)
+    expect(storage.list().models).toEqual([expect.objectContaining({ id: pho.id, name: 'PhoWhisper large (VinAI)', purpose: pho.purpose })])
   } finally { rmSync(dir, { recursive: true, force: true }) }
 })

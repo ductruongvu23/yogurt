@@ -1052,5 +1052,7 @@
   "Automatic": "Automat",
   "Notes model": "Model de notițe",
   "Picked by the speed check on this computer.": "Ales de testul de viteză pe acest computer.",
-  "Used from the next recording or transcription.": "Folosit de la următoarea înregistrare sau transcriere."
+  "Used from the next recording or transcription.": "Folosit de la următoarea înregistrare sau transcriere.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "Mai puțin comprimat decât large-v3 obișnuit: puțin mai precis, cam la fel de rapid pe o placă video.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "Doar vietnameză, de la VinAI: fără punctuație, numere în cuvinte, termeni englezești cu litere mici și poate sări o porțiune întreagă."
 }

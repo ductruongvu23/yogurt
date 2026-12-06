@@ -976,5 +976,7 @@
   "Automatic": "自動",
   "Notes model": "メモ用モデル",
   "Picked by the speed check on this computer.": "このコンピュータの速度チェックで選ばれます。",
-  "Used from the next recording or transcription.": "次の録音または文字起こしから使われます。"
+  "Used from the next recording or transcription.": "次の録音または文字起こしから使われます。",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "通常の large-v3 より圧縮が少なく、少し正確で、グラフィックカードではほぼ同じ速さです。",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "VinAI によるベトナム語専用：句読点なし、数字は単語表記、英語は小文字で、ひと続きの部分を丸ごと落とすことがあります。"
 }

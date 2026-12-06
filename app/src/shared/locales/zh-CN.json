@@ -976,5 +976,7 @@
   "Automatic": "自动",
   "Notes model": "笔记模型",
   "Picked by the speed check on this computer.": "由这台电脑上的速度检测选择。",
-  "Used from the next recording or transcription.": "从下一次录音或转写开始使用。"
+  "Used from the next recording or transcription.": "从下一次录音或转写开始使用。",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "比常用的 large-v3 压缩得少：稍微更准确，在显卡上速度差不多。",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "仅限越南语，来自 VinAI：没有标点，数字写成文字，英文术语为小写，并且可能漏掉一整段。"
 }

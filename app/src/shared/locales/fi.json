@@ -1039,5 +1039,7 @@
   "Automatic": "Automaattinen",
   "Notes model": "Muistiinpanomalli",
   "Picked by the speed check on this computer.": "Nopeustesti valitsee sen tällä tietokoneella.",
-  "Used from the next recording or transcription.": "Käytetään seuraavasta tallennuksesta tai litteroinnista alkaen."
+  "Used from the next recording or transcription.": "Käytetään seuraavasta tallennuksesta tai litteroinnista alkaen.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "Vähemmän pakattu kuin tavallinen large-v3: hieman tarkempi ja näytönohjaimella suunnilleen yhtä nopea.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "Vain vietnam, VinAI:lta: ei välimerkkejä, numerot sanoina, englanninkieliset termit pienillä kirjaimilla, ja se voi jättää kokonaisen jakson pois."
 }

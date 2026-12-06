@@ -1009,5 +1009,7 @@
   "Automatic": "Automatikus",
   "Notes model": "Jegyzetmodell",
   "Picked by the speed check on this computer.": "A sebességteszt választja ki ezen a számítógépen.",
-  "Used from the next recording or transcription.": "A következő felvételtől vagy átírástól használja."
+  "Used from the next recording or transcription.": "A következő felvételtől vagy átírástól használja.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "Kevésbé tömörített, mint a szokásos large-v3: kicsit pontosabb, videokártyán nagyjából ugyanolyan gyors.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "Csak vietnami, a VinAI-tól: nincs írásjel, a számok betűvel, az angol kifejezések kisbetűvel, és egy egész szakaszt kihagyhat."
 }

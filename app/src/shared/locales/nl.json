@@ -1033,5 +1033,7 @@
   "Automatic": "Automatisch",
   "Notes model": "Notitiemodel",
   "Picked by the speed check on this computer.": "Gekozen door de snelheidstest op deze computer.",
-  "Used from the next recording or transcription.": "Gebruikt vanaf de volgende opname of transcriptie."
+  "Used from the next recording or transcription.": "Gebruikt vanaf de volgende opname of transcriptie.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "Minder gecomprimeerd dan de gewone large-v3: iets nauwkeuriger, op een videokaart ongeveer even snel.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "Alleen Vietnamees, van VinAI: geen leestekens, getallen in woorden, Engelse termen in kleine letters, en het kan een heel stuk overslaan."
 }

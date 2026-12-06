@@ -976,5 +976,7 @@
   "Automatic": "Otomatis",
   "Notes model": "Model catatan",
   "Picked by the speed check on this computer.": "Dipilih oleh uji kecepatan di komputer ini.",
-  "Used from the next recording or transcription.": "Dipakai mulai rekaman atau transkripsi berikutnya."
+  "Used from the next recording or transcription.": "Dipakai mulai rekaman atau transkripsi berikutnya.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "Lebih sedikit dikompresi daripada large-v3 biasa: sedikit lebih akurat, hampir sama cepat di kartu grafis.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "Hanya bahasa Vietnam, dari VinAI: tanpa tanda baca, angka ditulis dengan kata, istilah Inggris huruf kecil, dan bisa melewatkan satu bagian utuh."
 }

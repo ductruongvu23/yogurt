@@ -976,5 +976,7 @@
   "Automatic": "Tự động",
   "Notes model": "Mô hình ghi chú",
   "Picked by the speed check on this computer.": "Do bài đo tốc độ trên máy này chọn.",
-  "Used from the next recording or transcription.": "Áp dụng từ lần ghi âm hoặc chép lời tiếp theo."
+  "Used from the next recording or transcription.": "Áp dụng từ lần ghi âm hoặc chép lời tiếp theo.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "Nén nhẹ hơn bản large-v3 thường: chính xác hơn một chút, trên card đồ họa nhanh gần như nhau.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "Chỉ tiếng Việt, của VinAI: không có dấu câu, số viết bằng chữ, từ tiếng Anh viết thường, và có thể bỏ sót cả một đoạn."
 }

@@ -1033,5 +1033,7 @@
   "Automatic": "Automatisk",
   "Notes model": "Notatmodell",
   "Picked by the speed check on this computer.": "Velges av hastighetstesten på denne datamaskinen.",
-  "Used from the next recording or transcription.": "Brukes fra neste opptak eller transkripsjon."
+  "Used from the next recording or transcription.": "Brukes fra neste opptak eller transkripsjon.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "Mindre komprimert enn den vanlige large-v3: litt mer nøyaktig, omtrent like rask på et skjermkort.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "Bare vietnamesisk, fra VinAI: ingen tegnsetting, tall med bokstaver, engelske ord med små bokstaver, og den kan hoppe over et helt stykke."
 }

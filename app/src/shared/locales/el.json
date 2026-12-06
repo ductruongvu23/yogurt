@@ -1036,5 +1036,7 @@
   "Automatic": "Αυτόματα",
   "Notes model": "Μοντέλο σημειώσεων",
   "Picked by the speed check on this computer.": "Επιλέγεται από τον έλεγχο ταχύτητας σε αυτόν τον υπολογιστή.",
-  "Used from the next recording or transcription.": "Χρησιμοποιείται από την επόμενη ηχογράφηση ή απομαγνητοφώνηση."
+  "Used from the next recording or transcription.": "Χρησιμοποιείται από την επόμενη ηχογράφηση ή απομαγνητοφώνηση.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "Λιγότερο συμπιεσμένο από το συνηθισμένο large-v3: λίγο πιο ακριβές, περίπου εξίσου γρήγορο σε κάρτα γραφικών.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "Μόνο βιετναμικά, από τη VinAI: χωρίς στίξη, αριθμοί ολογράφως, αγγλικοί όροι με πεζά, και μπορεί να παραλείψει ένα ολόκληρο κομμάτι."
 }

@@ -9,6 +9,18 @@ import { fileNameFor } from './downloader'
 type ModelFile = { id: string; name: string; purpose: string; file: string; sha256: string }
 export type ModelActivity = { inUse: string[]; downloads: ReadonlyMap<string, number>; busy: boolean; installed?: Installed; parakeetOff?: boolean }
 
+/**
+ * Whisper models picked only by hand (a meeting's speech chip), never by the speed check: made on this computer, so
+ * they are there only where someone put them in models/asr with their .ok (the file's sha256).
+ */
+export const HAND_PICKED_ASR: ReadonlyArray<{ id: string; name: string; file: string; sha256: string; purpose: string }> = [
+  { id: 'whisper-large-v3-q8_0', name: 'Whisper large-v3 (q8_0)', file: 'ggml-large-v3-q8_0.bin', sha256: '24bc434f372355688ab9a623077a63e5361a1c41f4d8d648977e39f9b060f09e',
+    purpose: msg('Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.') },
+  // vinai/PhoWhisper-large (BSD-3-Clause), converted with whisper.cpp's convert-h5-to-ggml.py and quantized to q8_0
+  { id: 'phowhisper-large-q8_0', name: 'PhoWhisper large (VinAI)', file: 'ggml-phowhisper-large-q8_0.bin', sha256: 'd72b0693d332453c79af9e56a94bd4768fa2e7dc055afacc86fe002a5a9841ad',
+    purpose: msg('Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.') },
+]
+
 /** The catalog owns names and files; a new model family only needs an entry here. */
 export function modelFiles(catalog: Catalog, installed?: Installed, parakeetOff = false): ModelFile[] {
   const whisperPurpose = (file: string) => {
@@ -34,6 +46,7 @@ export function modelFiles(catalog: Catalog, installed?: Installed, parakeetOff 
     ...catalog.asr.map(m => ({
       id: m.id, name: m.name, purpose: whisperPurpose(fileNameFor(m.url)), file: join('asr', fileNameFor(m.url)), sha256: m.sha256,
     })),
+    ...HAND_PICKED_ASR.map(m => ({ id: m.id, name: m.name, purpose: m.purpose, file: join('asr', m.file), sha256: m.sha256 })),
     ...catalog.models.flatMap(m => m.builds.map(b => ({
       id: `${m.id}/${b.quant}`, name: m.builds.length > 1 ? `${m.name} (${b.quant})` : m.name,
       purpose: msg('Writes summaries and answers questions.'), file: join('llm', fileNameFor(b.url)), sha256: b.sha256,

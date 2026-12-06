@@ -1009,5 +1009,7 @@
   "Automatic": "Otomatik",
   "Notes model": "Not modeli",
   "Picked by the speed check on this computer.": "Bu bilgisayardaki hız testi seçer.",
-  "Used from the next recording or transcription.": "Bir sonraki kayıt veya yazıya dökmeden itibaren kullanılır."
+  "Used from the next recording or transcription.": "Bir sonraki kayıt veya yazıya dökmeden itibaren kullanılır.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "Olağan large-v3'ten daha az sıkıştırılmış: biraz daha doğru, ekran kartında hemen hemen aynı hızda.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "Yalnızca Vietnamca, VinAI'den: noktalama yok, sayılar yazıyla, İngilizce terimler küçük harfle ve koca bir bölümü atlayabilir."
 }

@@ -1018,5 +1018,7 @@
   "Automatic": "स्वचालित",
   "Notes model": "नोट्स मॉडल",
   "Picked by the speed check on this computer.": "इस कंप्यूटर पर गति जाँच से चुना जाता है।",
-  "Used from the next recording or transcription.": "अगली रिकॉर्डिंग या ट्रांसक्रिप्शन से इस्तेमाल होगा।"
+  "Used from the next recording or transcription.": "अगली रिकॉर्डिंग या ट्रांसक्रिप्शन से इस्तेमाल होगा।",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "सामान्य large-v3 से कम संपीड़ित: थोड़ा ज़्यादा सटीक, ग्राफ़िक्स कार्ड पर लगभग उतना ही तेज़।",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "सिर्फ़ वियतनामी, VinAI का: विराम चिह्न नहीं, संख्याएँ शब्दों में, अंग्रेज़ी शब्द छोटे अक्षरों में, और यह पूरा हिस्सा छोड़ सकता है।"
 }

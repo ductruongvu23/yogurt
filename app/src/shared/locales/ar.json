@@ -1088,5 +1088,7 @@
   "Automatic": "تلقائي",
   "Notes model": "نموذج الملاحظات",
   "Picked by the speed check on this computer.": "يختاره اختبار السرعة على هذا الكمبيوتر.",
-  "Used from the next recording or transcription.": "يُستخدم من التسجيل أو النسخ التالي."
+  "Used from the next recording or transcription.": "يُستخدم من التسجيل أو النسخ التالي.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "أقل ضغطًا من large-v3 المعتاد: أدق قليلًا، وبالسرعة نفسها تقريبًا على بطاقة الرسومات.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "للفيتنامية فقط، من VinAI: بلا علامات ترقيم، والأرقام بالكلمات، والمصطلحات الإنجليزية بأحرف صغيرة، وقد يُسقط مقطعًا كاملًا."
 }

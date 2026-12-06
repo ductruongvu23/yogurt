@@ -1045,5 +1045,7 @@
   "Automatic": "אוטומטי",
   "Notes model": "מודל הסיכומים",
   "Picked by the speed check on this computer.": "נבחר בבדיקת המהירות במחשב הזה.",
-  "Used from the next recording or transcription.": "ישמש מההקלטה או התמלול הבאים."
+  "Used from the next recording or transcription.": "ישמש מההקלטה או התמלול הבאים.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "דחוס פחות מ-large-v3 הרגיל: מדויק מעט יותר, ובערך באותה מהירות בכרטיס גרפי.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "וייטנאמית בלבד, של VinAI: בלי פיסוק, מספרים במילים, מונחים באנגלית באותיות קטנות, והוא עלול לדלג על קטע שלם."
 }

@@ -1079,5 +1079,7 @@
   "Automatic": "Automatycznie",
   "Notes model": "Model notatek",
   "Picked by the speed check on this computer.": "Wybierany przez test szybkości na tym komputerze.",
-  "Used from the next recording or transcription.": "Używany od następnego nagrania lub transkrypcji."
+  "Used from the next recording or transcription.": "Używany od następnego nagrania lub transkrypcji.",
+  "Less compressed than the usual large-v3: a little more accurate, about as fast on a graphics card.": "Mniej skompresowany niż zwykły large-v3: nieco dokładniejszy, na karcie graficznej mniej więcej tak samo szybki.",
+  "Vietnamese only, by VinAI: no punctuation, numbers in words, English terms in lower case, and it can drop a whole stretch.": "Tylko wietnamski, od VinAI: bez interpunkcji, liczby słownie, angielskie terminy małymi literami i może pominąć cały fragment."
 }
