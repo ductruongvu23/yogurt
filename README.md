@@ -12,7 +12,7 @@
 <a href="https://github.com/FrigadeHQ/yogurt">GitHub</a>
 </div>
 
-> **This fork** of [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) adds a **PDF report** to the Share menu: meeting stats, a talk-time chart and a speaker timeline, then the notes and the transcript. Its releases are Windows x64 only and unsigned: if SmartScreen stops the installer, choose **More info → Run anyway**. [Download the fork for Windows](https://github.com/ductruongvu23/yogurt/releases/latest/download/Yogurt-windows-x64-setup.exe).
+> **This fork** of [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) adds a **PDF report** to the Share menu: meeting stats, a talk-time chart and a speaker timeline, then the notes and the transcript. It also uses Whisper large-v3 for languages Parakeet does not cover, such as Vietnamese, when your graphics card keeps up, and shows which speech models are running in Settings. Its releases are Windows x64 only and unsigned: if SmartScreen stops the installer, choose **More info → Run anyway**. [Download the fork for Windows](https://github.com/ductruongvu23/yogurt/releases/latest/download/Yogurt-windows-x64-setup.exe).
 
 ## Introduction
 
@@ -49,6 +49,9 @@ brew install --cask frigadehq/yogurt/yogurt
 - **Folders and search.** You can find meetings by folder, title, notes or transcript.
 - **Copy and export.** You can copy notes or transcripts, or save both as Markdown.
 - **PDF report** (this fork). Save a meeting as an A4 PDF with stat cards (duration, attendees, speakers, words), a talk-time donut, a speaker timeline, the notes and the transcript.
+- **Whisper large-v3** (this fork). For languages Parakeet does not cover, such as Vietnamese, Yogurt uses Whisper large-v3 on the graphics card when the speed check finds it keeps up, and large-v3-turbo otherwise.
+- **Speech engine status** (this fork). Settings → Models shows the speech models in use (main model, Parakeet, language detection) and each running speech server, with its model, whether it runs on the graphics card or the processor, its PID and its speed.
+- **Steadier live transcription** (this fork). In Multi mode, when the small language-detection model is too slow on the processor, live transcription moves to Whisper on the graphics card instead of pausing. Common Vietnamese YouTube outros that Whisper invents at the start of a recording are dropped.
 - **Local MCP server.** When you turn this on, apps on your computer can read your notes, transcripts, saved audio and each meeting's calendar details (attendees' names and emails).
 - **Automatic stop.** By default, Yogurt stops recording when it detects that your call has ended. A recording you start yourself with New note asks first instead, since it may not be a call.
 

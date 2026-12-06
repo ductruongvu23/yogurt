@@ -14,7 +14,7 @@
 
 <div align="center"><sub><i>Dịch từ <a href="README.md">README tiếng Anh</a>. Nếu có khác biệt, bản tiếng Anh là bản mới nhất.</i></sub></div>
 
-> **Bản fork này** của [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) thêm mục **báo cáo PDF** vào menu Chia sẻ: số liệu cuộc họp, biểu đồ thời gian nói và dòng thời gian người nói, kèm ghi chú và bản chép lời. Bản phát hành của fork chỉ có Windows x64 và chưa được ký số: nếu SmartScreen chặn trình cài đặt, chọn **More info → Run anyway**. [Tải bản fork cho Windows](https://github.com/ductruongvu23/yogurt/releases/latest/download/Yogurt-windows-x64-setup.exe).
+> **Bản fork này** của [FrigadeHQ/yogurt](https://github.com/FrigadeHQ/yogurt) thêm mục **báo cáo PDF** vào menu Chia sẻ: số liệu cuộc họp, biểu đồ thời gian nói và dòng thời gian người nói, kèm ghi chú và bản chép lời. Bản fork cũng dùng Whisper large-v3 cho các ngôn ngữ Parakeet không hỗ trợ, như tiếng Việt, khi card đồ họa theo kịp, và hiện trong Cài đặt các mô hình chép lời đang chạy. Bản phát hành của fork chỉ có Windows x64 và chưa được ký số: nếu SmartScreen chặn trình cài đặt, chọn **More info → Run anyway**. [Tải bản fork cho Windows](https://github.com/ductruongvu23/yogurt/releases/latest/download/Yogurt-windows-x64-setup.exe).
 
 ## Giới thiệu
 
@@ -51,6 +51,9 @@ brew install --cask frigadehq/yogurt/yogurt
 - **Thư mục và tìm kiếm.** Bạn có thể tìm cuộc họp theo thư mục, tiêu đề, ghi chú hoặc bản chép lời.
 - **Sao chép và xuất.** Bạn có thể sao chép ghi chú hoặc bản chép lời, hay lưu cả hai ở định dạng Markdown.
 - **Báo cáo PDF** (bản fork này). Lưu cuộc họp thành file PDF khổ A4 gồm các thẻ số liệu (thời lượng, người tham dự, người nói, số từ), biểu đồ tròn thời gian nói, dòng thời gian người nói, ghi chú và bản chép lời.
+- **Whisper large-v3** (bản fork này). Với các ngôn ngữ Parakeet không hỗ trợ, như tiếng Việt, Yogurt dùng Whisper large-v3 trên card đồ họa nếu bài đo tốc độ cho thấy máy theo kịp, nếu không thì dùng large-v3-turbo.
+- **Trạng thái trình chép lời** (bản fork này). Mục Cài đặt → Mô hình cho biết các mô hình chép lời đang dùng (mô hình chính, Parakeet, nhận diện ngôn ngữ) và từng trình chép lời đang chạy: mô hình, chạy trên card đồ họa hay bộ xử lý, PID và tốc độ.
+- **Chép lời trực tiếp ổn định hơn** (bản fork này). Ở chế độ Multi, khi mô hình nhận diện ngôn ngữ nhỏ chạy quá chậm trên bộ xử lý, việc chép lời trực tiếp chuyển sang Whisper trên card đồ họa thay vì tạm dừng. Các câu kết video YouTube tiếng Việt mà Whisper tự bịa ra ở đầu bản ghi (như lời mời đăng ký kênh) được lọc bỏ.
 - **Máy chủ MCP cục bộ.** Khi bạn bật tính năng này, các ứng dụng trên máy có thể đọc ghi chú, bản chép lời, bản ghi âm đã lưu và thông tin lịch của từng cuộc họp (tên và địa chỉ email của người tham dự).
 - **Tự động dừng ghi âm.** Theo mặc định, Yogurt dừng ghi âm khi phát hiện cuộc gọi đã kết thúc. Nếu bạn tự bắt đầu ghi âm bằng nút Ghi chú mới, Yogurt sẽ hỏi trước khi dừng vì có thể bạn đang ghi âm ngoài cuộc gọi.
 
