@@ -7,7 +7,7 @@ copyright: Copyright © 2026 Frigade
 # The website links the .dmg and, on Windows and Linux, the -setup copies release.yml adds; latest*.yml keep these names.
 publish:
   provider: github
-  owner: FrigadeHQ
+  owner: ductruongvu23
   repo: yogurt
   releaseType: release
 extraMetadata:
