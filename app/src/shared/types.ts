@@ -590,5 +590,7 @@ export type AsrStatus = {
   picked: { whisper?: string | null; parakeet?: string | null; lid?: string | null }
   /** meetings or saved recordings being transcribed */
   meetings: number
+  /** by file name: the model's name, what it does here (an i18n key), its time over a clip's length on this computer */
+  about?: Record<string, { name: string; purpose: string; rtf: number | null }>
   servers: Array<{ slot: 'whisper' | 'parakeet' | 'lid'; program: string; model: string; running: boolean; pid: number | null; device: string | null; cpuOnly: boolean; cpuRtf: number | null }>
 }

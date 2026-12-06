@@ -1078,8 +1078,11 @@
   "Speech engines": "محركات الكلام",
   "Main speech model": "نموذج الكلام الرئيسي",
   "Language detection": "اكتشاف اللغة",
-  "Running": "قيد التشغيل",
   "Processor": "المعالج",
   "Graphics card": "بطاقة الرسومات",
-  "No speech engine is running right now.": "لا يعمل أي محرك كلام الآن."
+  "No speech engine is running right now.": "لا يعمل أي محرك كلام الآن.",
+  "Models in use": "النماذج المستخدمة",
+  "Running now": "قيد التشغيل الآن",
+  "Reads a minute of speech in {seconds} s on this computer.": "يقرأ دقيقة من الكلام في {seconds} ث على هذا الكمبيوتر.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "النماذج التي تنسخ اجتماعاتك، وسبب اختيارها، وما يعمل الآن."
 }

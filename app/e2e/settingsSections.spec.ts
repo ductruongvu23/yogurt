@@ -8,6 +8,8 @@ import { openFromCorner } from './cornerNavigation'
 
 for (const theme of ['light', 'dark'] as const) {
   test(`Settings sections in ${theme}`, async ({}, testInfo) => {
+    // one page more (Speech engines) took this past a minute on a busy machine
+    test.setTimeout(120_000)
     const profile = mkdtempSync(join(tmpdir(), 'yogurt-settings-'))
     writeFileSync(join(profile, 'settings.json'), JSON.stringify({ welcomed: true, theme }))
     const app = await electron.launch({ args: [join(import.meta.dirname, '../out/main/index.js')], env: {

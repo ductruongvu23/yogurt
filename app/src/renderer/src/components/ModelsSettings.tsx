@@ -70,14 +70,16 @@ export function ModelsSettings() {
       setInventory(current => current && { models: current.models.filter(m => m.id !== confirming.id), bytes: current.bytes - confirming.bytes })
       setSelected(undefined)
     }} />}
-    <SpeechStatus />
   </section>
 }
 
 const SLOT_LABEL = { whisper: () => t('Main speech model'), parakeet: () => 'Parakeet', lid: () => t('Language detection') } as const
 
-/** which speech models are picked and which speech servers run now, on what: polled while settings is open */
-function SpeechStatus() {
+/** a model's time over a clip's length, as the seconds it takes to read a minute of speech */
+const minuteIn = (rtf: number | null | undefined) => rtf ? t('Reads a minute of speech in {seconds} s on this computer.', { seconds: Math.max(1, Math.round(rtf * 60)) }) : ''
+
+/** which speech models are picked, what each does, and which speech servers run now, on what: polled while the page is open */
+export function SpeechStatus() {
   const [status, setStatus] = useState<AsrStatus>()
   useEffect(() => {
     let stopped = false, timer: ReturnType<typeof setTimeout>
@@ -91,21 +93,28 @@ function SpeechStatus() {
   if (!status) return null
   const picked = (['whisper', 'parakeet', 'lid'] as const).filter(slot => status.picked[slot])
   const running = status.servers.filter(s => s.running)
+  const about = (file?: string | null) => (file && status.about?.[file]) || undefined
   return <div data-testid="settings-speech-status">
-    <h3 className="settings-section-heading">{t('Speech engines')}</h3>
+    <h3 className="settings-section-heading">{t('Models in use')}</h3>
     <div className="settings-group">
-      {picked.map(slot => <div key={slot} className="settings-row" data-testid={`speech-picked-${slot}`}>
+      {picked.map(slot => { const a = about(status.picked[slot]); return <div key={slot} className="settings-row" data-testid={`speech-picked-${slot}`}>
         <div className="settings-row-copy">
-          <p className="settings-label">{SLOT_LABEL[slot]()}</p>
+          <p className="settings-label">{SLOT_LABEL[slot]()}{a ? ` · ${a.name}` : ''}</p>
+          {a && <p className="settings-description">{t(a.purpose)}</p>}
+          {a?.rtf ? <p className="settings-description">{minuteIn(a.rtf)}</p> : null}
           <p className="settings-description settings-model-size">{status.picked[slot]}</p>
         </div>
-      </div>)}
-      {running.length ? running.map(s => <div key={s.slot} className="settings-row" data-testid={`speech-running-${s.slot}`}>
+      </div> })}
+    </div>
+    <h3 className="settings-section-heading">{t('Running now')}</h3>
+    <div className="settings-group">
+      {running.length ? running.map(s => { const a = about(s.model); return <div key={s.slot} className="settings-row" data-testid={`speech-running-${s.slot}`}>
         <div className="settings-row-copy">
-          <p className="settings-label">{t('Running')} · {s.program}</p>
+          <p className="settings-label">{s.program} · {SLOT_LABEL[s.slot]()}</p>
+          {a && <p className="settings-description">{a.name} · {t(a.purpose)}</p>}
           <p className="settings-description settings-model-size">{[s.model, s.cpuOnly ? t('Processor') : `${t('Graphics card')}${s.device ? ` (${s.device})` : ''}`, s.pid ? `PID ${s.pid}` : '', s.cpuRtf ? `${s.cpuRtf.toFixed(2)}×` : ''].filter(Boolean).join(' · ')}</p>
         </div>
-      </div>) : <p className="settings-row settings-description">{t('No speech engine is running right now.')}</p>}
+      </div> }) : <p className="settings-row settings-description">{t('No speech engine is running right now.')}</p>}
     </div>
   </div>
 }

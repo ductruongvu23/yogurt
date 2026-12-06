@@ -1044,8 +1044,11 @@
   "Speech engines": "Motori vocali",
   "Main speech model": "Modello vocale principale",
   "Language detection": "Rilevamento della lingua",
-  "Running": "In esecuzione",
   "Processor": "Processore",
   "Graphics card": "Scheda grafica",
-  "No speech engine is running right now.": "Nessun motore vocale è in esecuzione ora."
+  "No speech engine is running right now.": "Nessun motore vocale è in esecuzione ora.",
+  "Models in use": "Modelli in uso",
+  "Running now": "In esecuzione",
+  "Reads a minute of speech in {seconds} s on this computer.": "Legge un minuto di parlato in {seconds} s su questo computer.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Quali modelli trascrivono le tue riunioni, perché sono stati scelti e cosa è in esecuzione ora."
 }

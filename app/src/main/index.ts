@@ -3,7 +3,7 @@ import type { DisplayNotch } from '../shared/widgetMorph'
 import { createPreCall, preCallIneligible } from './preCall'
 import { createPreCallLog } from './preCallLog'
 import { createPreCallPresence } from './preCallPresence'
-import { createModelStorage, modelsInUse } from './models'
+import { createModelStorage, modelFiles, modelsInUse } from './models'
 import { importPhoneRecording } from './companion/phoneImport'
 import { loadWindowState, placeWindow, saveWindowState } from './windowState'
 import { trustSystemCertificates } from './systemCerts'
@@ -915,7 +915,8 @@ app.whenReady().then(() => {
   const queue = createQueue({ recording: () => !!activeMeeting(), smallMac, idleMs: memory.idleMs, backlogMs: transcriptionBacklogMs, onIdle: async () => { await Promise.all([model.unload().catch(e => console.error('letting the notes model go failed', e)), embedder.unload()]) }, modelReady: () => !!setup.notesPath() })
   // set once the voice model exists, further down
   let voiceActivity: (() => { file: string; inUse: boolean; fraction?: number } | undefined) | undefined
-  const modelStorage = createModelStorage({ dir: modelsFolder(), catalog: loadCatalog({ bundled: bundledCatalog, licenses }),
+  const catalog = loadCatalog({ bundled: bundledCatalog, licenses })
+  const modelStorage = createModelStorage({ dir: modelsFolder(), catalog,
     activity: () => {
       const activity = setup.modelActivity(), voice = voiceActivity?.()
       // the voice model counts as in use while Tell speakers apart is on, and as downloading while it is fetched
@@ -925,7 +926,13 @@ app.whenReady().then(() => {
     ...(isFake() ? { sha256Override: 'FAKE' } : {}),
   })
   ipcMain.handle('models:list', () => modelStorage.list())
-  ipcMain.handle('models:asr', () => asrStatus())
+  // each speech model's name, what it does here, and how fast the speed check found it on this computer
+  ipcMain.handle('models:asr', () => {
+    const speed = speedStore(speedFile()).load()
+    const about = Object.fromEntries(modelFiles(catalog, setup.installed(), !!parakeetOff()).filter(f => f.file.startsWith('asr'))
+      .map(f => [basename(f.file), { name: f.name, purpose: f.purpose, rtf: (f.id === catalog.parakeet?.id ? speed?.parakeet : speed?.rtf[f.id] ?? speed?.cpuRtf?.[f.id]) ?? null }]))
+    return { ...asrStatus(), about }
+  })
   ipcMain.handle('models:remove', (event, id: unknown) => event.sender === win?.webContents ? modelStorage.remove(id) : 'failed')
   ipcMain.handle('setup:remove-upgrade', () => setup.removeUpgrade(remove => queue.enqueue(async () => {
     await model.unload()

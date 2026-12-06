@@ -1061,8 +1061,11 @@
   "Speech engines": "Речевые движки",
   "Main speech model": "Основная речевая модель",
   "Language detection": "Определение языка",
-  "Running": "Работает",
   "Processor": "Процессор",
   "Graphics card": "Видеокарта",
-  "No speech engine is running right now.": "Сейчас не работает ни один речевой движок."
+  "No speech engine is running right now.": "Сейчас не работает ни один речевой движок.",
+  "Models in use": "Используемые модели",
+  "Running now": "Сейчас работает",
+  "Reads a minute of speech in {seconds} s on this computer.": "Распознаёт минуту речи за {seconds} с на этом компьютере.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Какие модели расшифровывают ваши встречи, почему выбраны именно они и что работает сейчас."
 }

@@ -1035,8 +1035,11 @@
   "Speech engines": "מנועי דיבור",
   "Main speech model": "מודל הדיבור הראשי",
   "Language detection": "זיהוי שפה",
-  "Running": "פועל",
   "Processor": "מעבד",
   "Graphics card": "כרטיס גרפי",
-  "No speech engine is running right now.": "אין כרגע מנוע דיבור שפועל."
+  "No speech engine is running right now.": "אין כרגע מנוע דיבור שפועל.",
+  "Models in use": "מודלים בשימוש",
+  "Running now": "פועל עכשיו",
+  "Reads a minute of speech in {seconds} s on this computer.": "קורא דקה של דיבור ב-{seconds} שנ׳ במחשב הזה.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "אילו מודלים מתמללים את הפגישות שלך, למה הם נבחרו ומה פועל עכשיו."
 }

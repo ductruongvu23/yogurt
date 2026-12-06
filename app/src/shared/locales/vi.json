@@ -966,8 +966,11 @@
   "Speech engines": "Trình chép lời",
   "Main speech model": "Mô hình chép lời chính",
   "Language detection": "Nhận diện ngôn ngữ",
-  "Running": "Đang chạy",
   "Processor": "Bộ xử lý (CPU)",
   "Graphics card": "Card đồ họa (GPU)",
-  "No speech engine is running right now.": "Hiện không có trình chép lời nào đang chạy."
+  "No speech engine is running right now.": "Hiện không có trình chép lời nào đang chạy.",
+  "Models in use": "Mô hình đang dùng",
+  "Running now": "Đang chạy",
+  "Reads a minute of speech in {seconds} s on this computer.": "Máy này đọc một phút lời nói trong {seconds} giây.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Mô hình nào chép lời cuộc họp của bạn, vì sao được chọn, và những gì đang chạy."
 }

@@ -966,8 +966,11 @@
   "Speech engines": "語音引擎",
   "Main speech model": "主要語音模型",
   "Language detection": "語言偵測",
-  "Running": "執行中",
   "Processor": "處理器",
   "Graphics card": "顯示卡",
-  "No speech engine is running right now.": "目前沒有正在執行的語音引擎。"
+  "No speech engine is running right now.": "目前沒有正在執行的語音引擎。",
+  "Models in use": "使用中的模型",
+  "Running now": "正在執行",
+  "Reads a minute of speech in {seconds} s on this computer.": "在這台電腦上讀取一分鐘語音需要 {seconds} 秒。",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "哪些模型在轉寫你的會議、為何選擇它們，以及現在正在執行什麼。"
 }

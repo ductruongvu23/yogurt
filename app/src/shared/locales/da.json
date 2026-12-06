@@ -1023,8 +1023,11 @@
   "Speech engines": "Talemotorer",
   "Main speech model": "Primær talemodel",
   "Language detection": "Sproggenkendelse",
-  "Running": "Kører",
   "Processor": "Processor",
   "Graphics card": "Grafikkort",
-  "No speech engine is running right now.": "Ingen talemotor kører lige nu."
+  "No speech engine is running right now.": "Ingen talemotor kører lige nu.",
+  "Models in use": "Modeller i brug",
+  "Running now": "Kører nu",
+  "Reads a minute of speech in {seconds} s on this computer.": "Læser et minuts tale på {seconds} s på denne computer.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Hvilke modeller transskriberer dine møder, hvorfor de blev valgt, og hvad der kører nu."
 }

@@ -1064,8 +1064,11 @@
   "Speech engines": "Řečové moduly",
   "Main speech model": "Hlavní řečový model",
   "Language detection": "Rozpoznání jazyka",
-  "Running": "Běží",
   "Processor": "Procesor",
   "Graphics card": "Grafická karta",
-  "No speech engine is running right now.": "Momentálně neběží žádný řečový modul."
+  "No speech engine is running right now.": "Momentálně neběží žádný řečový modul.",
+  "Models in use": "Používané modely",
+  "Running now": "Právě běží",
+  "Reads a minute of speech in {seconds} s on this computer.": "Minutu řeči přečte na tomto počítači za {seconds} s.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Které modely přepisují vaše schůzky, proč byly vybrány a co právě běží."
 }

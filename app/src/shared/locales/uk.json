@@ -1061,8 +1061,11 @@
   "Speech engines": "Мовні рушії",
   "Main speech model": "Основна мовна модель",
   "Language detection": "Визначення мови",
-  "Running": "Працює",
   "Processor": "Процесор",
   "Graphics card": "Відеокарта",
-  "No speech engine is running right now.": "Зараз не працює жоден мовний рушій."
+  "No speech engine is running right now.": "Зараз не працює жоден мовний рушій.",
+  "Models in use": "Моделі, що використовуються",
+  "Running now": "Працює зараз",
+  "Reads a minute of speech in {seconds} s on this computer.": "Розпізнає хвилину мовлення за {seconds} с на цьому комп’ютері.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Які моделі розшифровують ваші зустрічі, чому їх обрано і що працює зараз."
 }

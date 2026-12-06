@@ -966,8 +966,11 @@
   "Speech engines": "음성 엔진",
   "Main speech model": "기본 음성 모델",
   "Language detection": "언어 감지",
-  "Running": "실행 중",
   "Processor": "프로세서",
   "Graphics card": "그래픽 카드",
-  "No speech engine is running right now.": "지금 실행 중인 음성 엔진이 없습니다."
+  "No speech engine is running right now.": "지금 실행 중인 음성 엔진이 없습니다.",
+  "Models in use": "사용 중인 모델",
+  "Running now": "지금 실행 중",
+  "Reads a minute of speech in {seconds} s on this computer.": "이 컴퓨터에서 1분 분량의 말을 {seconds}초 만에 읽습니다.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "어떤 모델이 회의를 받아쓰는지, 왜 선택되었는지, 지금 무엇이 실행 중인지 보여 줍니다."
 }

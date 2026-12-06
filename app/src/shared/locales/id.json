@@ -966,8 +966,11 @@
   "Speech engines": "Mesin ucapan",
   "Main speech model": "Model ucapan utama",
   "Language detection": "Deteksi bahasa",
-  "Running": "Berjalan",
   "Processor": "Prosesor",
   "Graphics card": "Kartu grafis",
-  "No speech engine is running right now.": "Tidak ada mesin ucapan yang berjalan saat ini."
+  "No speech engine is running right now.": "Tidak ada mesin ucapan yang berjalan saat ini.",
+  "Models in use": "Model yang dipakai",
+  "Running now": "Berjalan sekarang",
+  "Reads a minute of speech in {seconds} s on this computer.": "Membaca satu menit ucapan dalam {seconds} dtk di komputer ini.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Model mana yang mentranskripsi rapat Anda, mengapa dipilih, dan apa yang sedang berjalan."
 }

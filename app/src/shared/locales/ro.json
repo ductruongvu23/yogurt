@@ -1042,8 +1042,11 @@
   "Speech engines": "Motoare de vorbire",
   "Main speech model": "Model principal de vorbire",
   "Language detection": "Detectarea limbii",
-  "Running": "Rulează",
   "Processor": "Procesor",
   "Graphics card": "Placă grafică",
-  "No speech engine is running right now.": "Niciun motor de vorbire nu rulează acum."
+  "No speech engine is running right now.": "Niciun motor de vorbire nu rulează acum.",
+  "Models in use": "Modele folosite",
+  "Running now": "Rulează acum",
+  "Reads a minute of speech in {seconds} s on this computer.": "Citește un minut de vorbire în {seconds} s pe acest computer.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Ce modele transcriu întâlnirile tale, de ce au fost alese și ce rulează acum."
 }

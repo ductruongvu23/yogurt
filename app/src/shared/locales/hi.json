@@ -1008,8 +1008,11 @@
   "Speech engines": "स्पीच इंजन",
   "Main speech model": "मुख्य स्पीच मॉडल",
   "Language detection": "भाषा पहचान",
-  "Running": "चल रहा है",
   "Processor": "प्रोसेसर",
   "Graphics card": "ग्राफ़िक्स कार्ड",
-  "No speech engine is running right now.": "अभी कोई स्पीच इंजन नहीं चल रहा है।"
+  "No speech engine is running right now.": "अभी कोई स्पीच इंजन नहीं चल रहा है।",
+  "Models in use": "उपयोग में मॉडल",
+  "Running now": "अभी चल रहा है",
+  "Reads a minute of speech in {seconds} s on this computer.": "इस कंप्यूटर पर एक मिनट की बातचीत {seconds} सेकंड में पढ़ता है।",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "कौन-से मॉडल आपकी मीटिंग लिखते हैं, उन्हें क्यों चुना गया, और अभी क्या चल रहा है।"
 }

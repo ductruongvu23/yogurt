@@ -999,8 +999,11 @@
   "Speech engines": "স্পিচ ইঞ্জিন",
   "Main speech model": "প্রধান স্পিচ মডেল",
   "Language detection": "ভাষা শনাক্তকরণ",
-  "Running": "চলছে",
   "Processor": "প্রসেসর",
   "Graphics card": "গ্রাফিক্স কার্ড",
-  "No speech engine is running right now.": "এই মুহূর্তে কোনো স্পিচ ইঞ্জিন চলছে না।"
+  "No speech engine is running right now.": "এই মুহূর্তে কোনো স্পিচ ইঞ্জিন চলছে না।",
+  "Models in use": "ব্যবহৃত মডেল",
+  "Running now": "এখন চলছে",
+  "Reads a minute of speech in {seconds} s on this computer.": "এই কম্পিউটারে এক মিনিটের কথা {seconds} সেকেন্ডে পড়ে।",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "কোন মডেল আপনার মিটিং লিখে রাখে, কেন সেগুলো বাছা হয়েছে, আর এখন কী চলছে।"
 }

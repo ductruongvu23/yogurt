@@ -1014,8 +1014,11 @@
   "Speech engines": "Mga speech engine",
   "Main speech model": "Pangunahing speech model",
   "Language detection": "Pagtukoy ng wika",
-  "Running": "Tumatakbo",
   "Processor": "Processor",
   "Graphics card": "Graphics card",
-  "No speech engine is running right now.": "Walang speech engine na tumatakbo ngayon."
+  "No speech engine is running right now.": "Walang speech engine na tumatakbo ngayon.",
+  "Models in use": "Mga model na ginagamit",
+  "Running now": "Tumatakbo ngayon",
+  "Reads a minute of speech in {seconds} s on this computer.": "Nababasa ang isang minuto ng pananalita sa loob ng {seconds} s sa computer na ito.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Kung aling mga model ang nagta-transcribe ng mga meeting mo, bakit pinili ang mga ito, at ano ang tumatakbo ngayon."
 }

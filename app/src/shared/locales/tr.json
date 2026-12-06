@@ -999,8 +999,11 @@
   "Speech engines": "Konuşma motorları",
   "Main speech model": "Ana konuşma modeli",
   "Language detection": "Dil algılama",
-  "Running": "Çalışıyor",
   "Processor": "İşlemci",
   "Graphics card": "Ekran kartı",
-  "No speech engine is running right now.": "Şu anda çalışan konuşma motoru yok."
+  "No speech engine is running right now.": "Şu anda çalışan konuşma motoru yok.",
+  "Models in use": "Kullanılan modeller",
+  "Running now": "Şu an çalışıyor",
+  "Reads a minute of speech in {seconds} s on this computer.": "Bu bilgisayarda bir dakikalık konuşmayı {seconds} sn'de okur.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Toplantılarınızı hangi modellerin yazıya döktüğü, neden seçildikleri ve şu an neyin çalıştığı."
 }

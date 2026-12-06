@@ -966,8 +966,11 @@
   "Speech engines": "Enjin pertuturan",
   "Main speech model": "Model pertuturan utama",
   "Language detection": "Pengesanan bahasa",
-  "Running": "Sedang berjalan",
   "Processor": "Pemproses",
   "Graphics card": "Kad grafik",
-  "No speech engine is running right now.": "Tiada enjin pertuturan yang berjalan sekarang."
+  "No speech engine is running right now.": "Tiada enjin pertuturan yang berjalan sekarang.",
+  "Models in use": "Model yang digunakan",
+  "Running now": "Sedang berjalan",
+  "Reads a minute of speech in {seconds} s on this computer.": "Membaca seminit pertuturan dalam {seconds} s pada komputer ini.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Model yang mentranskripsi mesyuarat anda, sebab ia dipilih dan apa yang sedang berjalan."
 }

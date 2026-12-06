@@ -1023,8 +1023,11 @@
   "Speech engines": "Spraakengines",
   "Main speech model": "Hoofdspraakmodel",
   "Language detection": "Taaldetectie",
-  "Running": "Actief",
   "Processor": "Processor",
   "Graphics card": "Videokaart",
-  "No speech engine is running right now.": "Er draait nu geen spraakengine."
+  "No speech engine is running right now.": "Er draait nu geen spraakengine.",
+  "Models in use": "Gebruikte modellen",
+  "Running now": "Nu actief",
+  "Reads a minute of speech in {seconds} s on this computer.": "Leest een minuut spraak in {seconds} s op deze computer.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Welke modellen je vergaderingen transcriberen, waarom ze zijn gekozen en wat er nu draait."
 }

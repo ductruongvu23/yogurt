@@ -1026,8 +1026,11 @@
   "Speech engines": "Μηχανές ομιλίας",
   "Main speech model": "Κύριο μοντέλο ομιλίας",
   "Language detection": "Ανίχνευση γλώσσας",
-  "Running": "Εκτελείται",
   "Processor": "Επεξεργαστής",
   "Graphics card": "Κάρτα γραφικών",
-  "No speech engine is running right now.": "Καμία μηχανή ομιλίας δεν εκτελείται αυτή τη στιγμή."
+  "No speech engine is running right now.": "Καμία μηχανή ομιλίας δεν εκτελείται αυτή τη στιγμή.",
+  "Models in use": "Μοντέλα σε χρήση",
+  "Running now": "Εκτελείται τώρα",
+  "Reads a minute of speech in {seconds} s on this computer.": "Διαβάζει ένα λεπτό ομιλίας σε {seconds} δ. σε αυτόν τον υπολογιστή.",
+  "Which models transcribe your meetings, why they were picked, and what is running now.": "Ποια μοντέλα απομαγνητοφωνούν τις συσκέψεις σας, γιατί επιλέχθηκαν και τι εκτελείται τώρα."
 }
