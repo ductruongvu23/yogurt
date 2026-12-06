@@ -46,8 +46,8 @@ function setup(over: Partial<SetupDeps> = {}) {
 const starterUrl = catalog.models.find((m) => m.starter)!.builds[0].url
 const bigUrl = catalog.models.find((m) => m.id === 'gemma-4-26b-a4b')!.builds[0].url
 const embedUrl = catalog.embedding.url
-const turboUrl = catalog.asr[0].url
-const smallUrl = catalog.asr[1].url
+const turboUrl = catalog.asr.find((a) => a.id === 'whisper-large-v3-turbo-q5_0')!.url
+const smallUrl = catalog.asr.find((a) => a.id === 'whisper-small-q5_1')!.url
 
 describe('SetupController', () => {
   it('keeps a failed fake notes download in the real retry state while recording remains ready', async () => {
@@ -509,17 +509,25 @@ describe('the speed check (Windows and Linux): speech models timed on this compu
     expect(c.installed()?.asr).toContain('ggml-base-q5_1.bin')
   })
 
-  it('with graphics turbo is timed first and kept when it keeps up', async () => {
-    const s = speed({ 'whisper-large-v3-turbo-q5_0': 0.1 })
+  it('with graphics large-v3 is timed first and kept when it keeps up', async () => {
+    const s = speed({ 'whisper-large-v3-q5_0': 0.2, 'whisper-large-v3-turbo-q5_0': 0.1 })
     const { c } = setup({ getHardware: async () => gpuPc, speed: s.deps })
     await c.start(); await c.idle()
-    expect(s.timed).toEqual(['whisper-large-v3-turbo-q5_0'])
+    expect(s.timed).toEqual(['whisper-large-v3-q5_0'])
+    expect(c.installed()?.asr).toContain('ggml-large-v3-q5_0.bin')
+  })
+
+  it('with graphics too slow for large-v3, turbo is timed next and kept', async () => {
+    const s = speed({ 'whisper-large-v3-q5_0': 0.7, 'whisper-large-v3-turbo-q5_0': 0.1 })
+    const { c } = setup({ getHardware: async () => gpuPc, speed: s.deps })
+    await c.start(); await c.idle()
+    expect(s.timed).toEqual(['whisper-large-v3-q5_0', 'whisper-large-v3-turbo-q5_0'])
     expect(c.installed()?.asr).toContain('large-v3-turbo')
   })
 
   // #156: on a processor too slow for turbo, a smaller model already on disk can take over a meeting; none is downloaded for it
   it('lists the smaller speech models already on disk, best first, and downloads none for that', async () => {
-    const s = speed({ 'whisper-large-v3-turbo-q5_0': 0.1 })
+    const s = speed({ 'whisper-large-v3-q5_0': 0.1 })
     const { c, root, rec } = setup({ getHardware: async () => gpuPc, speed: s.deps })
     mkdirSync(join(root, 'asr'), { recursive: true })
     for (const id of ['whisper-small-q5_1', 'whisper-tiny-q5_1']) { const f = join(root, 'asr', name(url(id))); writeFileSync(f, 'x'); writeFileSync(f + '.ok', 'FAKE') }
@@ -527,8 +535,8 @@ describe('the speed check (Windows and Linux): speech models timed on this compu
     writeFileSync(join(root, 'asr', name(url('whisper-base-q5_1'))), 'x')
     await c.start(); await c.idle()
     expect(c.installed()?.smallerAsr).toEqual([join(root, 'asr', name(url('whisper-small-q5_1'))), join(root, 'asr', name(url('whisper-tiny-q5_1')))])
-    expect(rec.asked.filter((u) => catalog.asr.some((a) => a.url === u))).toEqual([url('whisper-large-v3-turbo-q5_0')])
-    const none = setup({ getHardware: async () => gpuPc, speed: speed({ 'whisper-large-v3-turbo-q5_0': 0.1 }).deps })
+    expect(rec.asked.filter((u) => catalog.asr.some((a) => a.url === u))).toEqual([url('whisper-large-v3-q5_0')])
+    const none = setup({ getHardware: async () => gpuPc, speed: speed({ 'whisper-large-v3-q5_0': 0.1 }).deps })
     await none.c.start(); await none.c.idle()
     expect(none.c.installed()?.smallerAsr).toBeUndefined()
   })
@@ -590,7 +598,7 @@ describe('the speed check (Windows and Linux): speech models timed on this compu
     await c.start(); await c.idle()
     expect(c.state.phase).toBe('ready')
     // turbo is never timed on the processor
-    expect(s.timed).toEqual(['whisper-large-v3-turbo-q5_0', 'whisper-small-q5_1', 'whisper-small-q5_1@cpu'])
+    expect(s.timed).toEqual(['whisper-large-v3-q5_0', 'whisper-large-v3-turbo-q5_0', 'whisper-small-q5_1', 'whisper-small-q5_1@cpu'])
     expect(c.installed()).toMatchObject({ asrCpu: true })
     expect(c.installed()?.asr).toContain('ggml-small-q5_1.bin')
     expect(c.installed()?.asrAfterMeeting).toBeUndefined()
@@ -601,7 +609,7 @@ describe('the speed check (Windows and Linux): speech models timed on this compu
     const again = setup({ getHardware: async () => pc, speed: s.deps })
     await again.c.start(); await again.c.idle()
     expect(again.c.installed()).toMatchObject({ asrCpu: true })
-    expect(s.timed).toHaveLength(3)
+    expect(s.timed).toHaveLength(4)
   })
 
   // #107 (a Xeon with an AMD WX 3200 whose Vulkan fails the hearing test): base keeps up live but small does not. English

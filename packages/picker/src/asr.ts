@@ -6,7 +6,7 @@ import type { AsrChoice, Catalog, CatalogAsr, Hardware } from './types'
  * verification. The catalog lists them best first. Last-resort models are for the Windows and Linux speed check only.
  */
 export function pickAsr(hw: Hardware, c: Catalog, opts: { exclude?: string[] } = {}): AsrChoice {
-  const all = c.asr.filter((a) => !a.lastResort)
+  const all = c.asr.filter((a) => !a.lastResort && !a.timedOnly)
   const usable = all.filter((a) => !opts.exclude?.includes(a.id))
   const list = usable.length ? usable : all
   // Windows and Linux without graphics: whisper runs on the processor, where only the small model keeps up (a Mac always has them)
@@ -36,7 +36,7 @@ export const LAGS_A_LITTLE_RTF = 1.25
 export const parakeetKeepsUp = (rtf: number | null | undefined): boolean => typeof rtf === 'number' && rtf <= KEEPS_UP_RTF
 
 /** part of the speed check's key: a change to how it picks measures every computer again, once */
-export const SPEED_CHECK_VERSION = 'v3'
+export const SPEED_CHECK_VERSION = 'v4'
 /**
  * A model that reads the clip within twice its length is good enough to transcribe a meeting from its recording after
  * it ends (#107: small on a slow processor, for languages base and tiny read poorly). The speed check times up to this.

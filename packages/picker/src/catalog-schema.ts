@@ -35,7 +35,7 @@ const Asr = z.object({
   id: Id, name: z.string().min(1), license: z.string().min(1),
   url: z.string().url(), sha256: Sha,
   sizeGB: z.number().positive(), bytes: z.number().int().positive(), minMemGB: z.number().min(0),
-  gpuOnly: z.boolean().optional(), lastResort: z.boolean().optional(),
+  gpuOnly: z.boolean().optional(), lastResort: z.boolean().optional(), timedOnly: z.boolean().optional(),
 })
 
 /** Parakeet for the languages it covers; languageId is the whisper in `asr` that hears which language a track is in */

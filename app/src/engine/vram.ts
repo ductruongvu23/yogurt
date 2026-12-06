@@ -1,6 +1,6 @@
 const GiB = 1024 ** 3
-/** whisper-server on the same card: large-v3-turbo's 0.57 GB, beam 5's buffers and Vulkan's own, with a little to spare */
-export const WHISPER_VRAM = 1.25 * GiB
+/** whisper-server on the same card: large-v3's 1.08 GB (the biggest it may run), beam 5's buffers and Vulkan's own, with a little to spare */
+export const WHISPER_VRAM = 2.25 * GiB
 /** node-llama-cpp's own safety margin (its defaultLlamaVramPadding), for the card's memory alone */
 const margin = (bytes: number) => Math.floor(Math.min(bytes * 0.08, 1.6 * GiB))
 

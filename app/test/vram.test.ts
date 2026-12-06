@@ -8,7 +8,7 @@ describe('how much graphics memory the notes model plans for (#165)', () => {
     // node-llama-cpp's 21.2 GB: the Iris Xe's 17.2 GB of shared memory plus the card's 4 GB
     const cap = vramCap({ total: 21.2 * GiB, unifiedSize: 17.2 * GiB }, 'win32')!
     expect(cap).toBeLessThan(4 * GiB - WHISPER_VRAM)
-    expect(cap).toBeGreaterThan(2 * GiB)
+    expect(cap).toBeGreaterThan(1 * GiB)
   })
   it('a card alone: all of it, less room for whisper-server', () => {
     expect(vramCap({ total: 12 * GiB, unifiedSize: 0 }, 'linux')).toBe(12 * GiB - WHISPER_VRAM)

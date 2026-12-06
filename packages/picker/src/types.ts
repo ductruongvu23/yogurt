@@ -57,6 +57,8 @@ export interface CatalogAsr {
   gpuOnly?: boolean
   /** Windows and Linux only, picked by the speed check when nothing better keeps up; never on a Mac */
   lastResort?: boolean
+  /** Windows and Linux only, and only where the speed check finds it keeps up (large-v3): a Mac picks by memory, untimed */
+  timedOnly?: boolean
 }
 
 /**

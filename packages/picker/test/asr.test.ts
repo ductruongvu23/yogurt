@@ -49,15 +49,18 @@ describe('the measured speed check (Windows and Linux)', () => {
     expect(pickAsr(machines.m1max32, catalog, { exclude: ['whisper-large-v3-turbo-q5_0', 'whisper-small-q5_1'] }).model.id).not.toMatch(/tiny|base/)
     expect(asrCandidates(machines.m1max32, catalog)).toEqual([])
   })
-  it('with graphics: turbo first, then down to the smallest', () => {
-    expect(ids(asrCandidates(machines.linux3060, catalog))).toEqual(['whisper-large-v3-turbo-q5_0', 'whisper-small-q5_1', 'whisper-base-q5_1', 'whisper-tiny-q5_1'])
+  it('with graphics: large-v3 first (better outside English), then turbo, then down to the smallest', () => {
+    expect(ids(asrCandidates(machines.linux3060, catalog))).toEqual(['whisper-large-v3-q5_0', 'whisper-large-v3-turbo-q5_0', 'whisper-small-q5_1', 'whisper-base-q5_1', 'whisper-tiny-q5_1'])
   })
   it('a Ryzen 7 7735U: with its Radeon 680M every model is tried, on the processor alone small and smaller', () => {
-    expect(ids(asrCandidates(machines.ryzen680m, catalog))).toEqual(['whisper-large-v3-turbo-q5_0', 'whisper-small-q5_1', 'whisper-base-q5_1', 'whisper-tiny-q5_1'])
+    expect(ids(asrCandidates(machines.ryzen680m, catalog))).toEqual(['whisper-large-v3-q5_0', 'whisper-large-v3-turbo-q5_0', 'whisper-small-q5_1', 'whisper-base-q5_1', 'whisper-tiny-q5_1'])
     expect(ids(asrCandidates(machines.ryzen7735u, catalog))).toEqual(['whisper-small-q5_1', 'whisper-base-q5_1', 'whisper-tiny-q5_1'])
   })
   it('on the processor alone turbo is never tried (it measured 4 to 9 times too slow)', () => {
     expect(ids(asrCandidates(machines.winLaptop8, catalog))).toEqual(['whisper-small-q5_1', 'whisper-base-q5_1', 'whisper-tiny-q5_1'])
+  })
+  it('a Mac never picks large-v3: it is only kept where the speed check finds it keeps up', () => {
+    for (const m of [machines.m1max32, machines.m4max128]) expect(pickAsr(m, catalog).model.id).toBe('whisper-large-v3-turbo-q5_0')
   })
   it('leaves out models that failed verification', () => {
     expect(ids(asrCandidates(machines.winLaptop8, catalog, { exclude: ['whisper-small-q5_1'] }))).toEqual(['whisper-base-q5_1', 'whisper-tiny-q5_1'])
@@ -155,7 +158,7 @@ describe('pickBySpeed', () => {
 describe('speedKey: the speed check runs again only when the computer changes', () => {
   it('carries the speed check version, so a change to how it picks measures again once (#107)', () => {
     expect(speedKey(machines.linux3060).startsWith(`${SPEED_CHECK_VERSION}|`)).toBe(true)
-    expect(SPEED_CHECK_VERSION).toBe('v3')
+    expect(SPEED_CHECK_VERSION).toBe('v4')
   })
   it('the same computer gives the same key; other graphics or processor a new one', () => {
     const k = speedKey(machines.linux3060)

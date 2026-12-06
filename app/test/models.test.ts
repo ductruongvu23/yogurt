@@ -103,7 +103,7 @@ it('keeps setup downloads protected through verification and selected models pro
   expect(storage.list().models.every(m => m.inUse && storage.remove(m.id) === 'in-use')).toBe(true)
 })
 it('protects speech between its background download and speed check finishing', async () => {
-  const dir = temp(), turbo = modelFiles(catalog).find(m => m.id === catalog.asr[0].id)!
+  const dir = temp(), turbo = modelFiles(catalog).find(m => m.id === 'whisper-large-v3-turbo-q5_0')!
   mkdirSync(join(dir, 'asr')); writeFileSync(join(dir, turbo.file), 'model'); writeFileSync(join(dir, turbo.file + '.ok'), 'FAKE')
   let release!: () => void
   const measure = vi.fn(() => new Promise<number>(r => { release = () => r(0.2) }))
@@ -129,8 +129,8 @@ it('protects the old notes file until its engine has released it during a model 
 
 const speechFiles = modelFiles(catalog)
 const speechPath = (id: string) => join('/models', speechFiles.find(m => m.id === id)!.file)
-const turbo = speechPath(catalog.asr[0].id)
-const small = speechPath(catalog.asr[1].id)
+const turbo = speechPath('whisper-large-v3-turbo-q5_0')
+const small = speechPath('whisper-small-q5_1')
 const base = speechPath(catalog.parakeet!.languageId)
 const parakeet = speechPath(catalog.parakeet!.id)
 const purposeOf = (path: string, installed?: Installed, parakeetOff = false) => modelFiles(catalog, installed, parakeetOff)
