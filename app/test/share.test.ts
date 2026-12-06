@@ -20,7 +20,7 @@ vi.mock('electron', () => ({
   BrowserWindow: class {
     rec: { loaded?: string; destroyed: boolean } = { destroyed: false }
     constructor() { windows.push(this.rec) }
-    loadFile = async (f: string) => { this.rec.loaded = f }
+    loadURL = async (u: string) => { this.rec.loaded = u }
     isDestroyed = () => this.rec.destroyed
     destroy = () => { this.rec.destroyed = true }
     webContents = { printToPDF: () => state.print === 'ok' ? Promise.resolve(Buffer.from('%PDF-1.7 test')) : state.print === 'throw' ? Promise.reject(new Error('print')) : new Promise(() => {}) }
@@ -204,7 +204,7 @@ describe('share:save-pdf', () => {
     expect(readdirSync(dir)).toEqual(['x.pdf'])
     expect(windows).toHaveLength(1)
     expect(windows[0].destroyed).toBe(true)
-    expect(windows[0].loaded).toMatch(/report\.html$/)
+    expect(windows[0].loaded).toMatch(/^file:\/\/\/.*report\.html$/)
   })
   it('asks for a PDF file only', async () => {
     await call('share:save-pdf', 'm', 'mine')

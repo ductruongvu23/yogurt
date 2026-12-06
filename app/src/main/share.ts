@@ -1,6 +1,7 @@
 import { app, BrowserWindow, clipboard, ClipboardItem, dialog, ipcMain, ShareMenu } from 'electron'
 import { mkdtemp, rename, rm, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { fileNameFor, toClipboard, toMarkdownFile, transcriptClipboard } from '../shared/exportNotes'
 import { reportFooter, reportHtml } from '../shared/pdfReport'
 import type { Meeting } from '../shared/types'
@@ -24,9 +25,11 @@ async function printPdf(htmlFile: string, title: string): Promise<Buffer> {
   let timer: ReturnType<typeof setTimeout> | undefined
   try {
     const print = (async () => {
-      await win.loadFile(htmlFile)
+      // pathToFileURL, not loadFile: loadFile leaves % in a folder name unescaped, so "50%25" would point elsewhere
+      await win.loadURL(pathToFileURL(htmlFile).href)
       return win.webContents.printToPDF({ pageSize: 'A4', printBackground: true, displayHeaderFooter: true, headerTemplate: '<span></span>', footerTemplate: reportFooter(title) })
     })()
+    print.catch(() => {}) // after a timeout the window is gone and this rejects; the race has already answered
     const late = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('PDF print timed out')), PRINT_TIMEOUT_MS) })
     return await Promise.race([print, late])
   } finally {
