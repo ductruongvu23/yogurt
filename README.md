@@ -50,7 +50,7 @@ brew install --cask frigadehq/yogurt/yogurt
 - **Copy and export.** You can copy notes or transcripts, or save both as Markdown.
 - **PDF report** (this fork). Save a meeting as an A4 PDF with stat cards (duration, attendees, speakers, words), a talk-time donut, a speaker timeline, the notes and the transcript.
 - **Whisper large-v3** (this fork). For languages Parakeet does not cover, such as Vietnamese, Yogurt uses Whisper large-v3 on the graphics card when the speed check finds it keeps up, and large-v3-turbo otherwise.
-- **Speech engine status** (this fork). Settings → Models shows the speech models in use (main model, Parakeet, language detection) and each running speech server, with its model, whether it runs on the graphics card or the processor, its PID and its speed.
+- **Speech engine status** (this fork). Settings → Storage & backup → Models → Speech engines shows the speech models in use (main model, Parakeet, language detection) and each running speech server, with its model, whether it runs on the graphics card or the processor, its PID and its speed.
 - **Steadier live transcription** (this fork). In Multi mode, when the small language-detection model is too slow on the processor, live transcription moves to Whisper on the graphics card instead of pausing. Common Vietnamese YouTube outros that Whisper invents at the start of a recording are dropped.
 - **Local MCP server.** When you turn this on, apps on your computer can read your notes, transcripts, saved audio and each meeting's calendar details (attendees' names and emails).
 - **Automatic stop.** By default, Yogurt stops recording when it detects that your call has ended. A recording you start yourself with New note asks first instead, since it may not be a call.
