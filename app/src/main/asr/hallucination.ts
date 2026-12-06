@@ -67,6 +67,7 @@ const GUESSES = new Set([
   'sous titres réalisés par la communauté d amara org', 'ご視聴ありがとうございました', 'продолжение следует',
   'gracias', 'muchas gracias', 'gracias por ver el video', 'gracias por ver el vídeo', 'gracias por ver', 'suscríbete', 'suscríbete al canal',
   'subtítulos realizados por la comunidad de amara org',
+  'cảm ơn các bạn đã theo dõi', 'cảm ơn các bạn đã xem video', 'hẹn gặp lại các bạn trong những video tiếp theo',
 ].map((x) => tokens(x).join(' ')))
 
 /** One of whisper's stock lines for silence. Only dropped where the audio was not clearly speech: people do say thank you. */
@@ -83,6 +84,8 @@ const CREDITS = [
   /^sous[- ]titr(?:age|es?)(?!\p{L})(?!\s+(?:sont|est|en|du|de la|pour)(?!\p{L}))/iu, /^sottotitoli (?:creati|a cura|di|e revisione)(?!\p{L})/iu,
   /^subtítulos (?:realizados|por|hechos|creados)(?!\p{L})/iu, /^legendas (?:pela|por|feitas)(?!\p{L})/iu, /^napisy (?:wykonane|stworzone|przygotowa)/iu,
   /^ondertiteling (?:door|van)(?!\p{L})/iu, /^字幕(?:由|提供|制作|製作)/u,
+  // Vietnamese YouTube outros ("Hãy subscribe cho kênh Ghiền Mì Gõ để không bỏ lỡ những video hấp dẫn")
+  /^h[ãa]y\s+(?:subscribe|đăng\s+k[ýí])\s+(?:cho\s+)?kênh\s.*(?:ghiền\s+mì\s+gõ|để\s+không\s+bỏ\s+lỡ)/iu,
 ]
 /** short: a credit is a name or two after its words (in characters, since Chinese has no spaces) */
 const CREDIT_MAX_CHARS = 80

@@ -54,7 +54,7 @@ describe('prompt echo', () => {
 
 describe('silence guesses', () => {
   it("are the stock lines whisper writes on quiet audio", () => {
-    for (const t of ['Thank you.', 'Thanks for watching!', 'you', 'Bye.', 'Thank you for watching.', 'Thank you very much.', 'Bye!']) expect(isSilenceGuess(t)).toBe(true)
+    for (const t of ['Thank you.', 'Thanks for watching!', 'you', 'Bye.', 'Thank you for watching.', 'Thank you very much.', 'Bye!', 'Cảm ơn các bạn đã theo dõi.']) expect(isSilenceGuess(t)).toBe(true)
   })
   it('are not real sentences that start the same way', () => {
     for (const t of ['Thank you for the update on the budget.', 'You said Tuesday.', 'Bye for now, see you Monday.']) expect(isSilenceGuess(t)).toBe(false)
@@ -98,6 +98,7 @@ describe("whisper's subtitle credits (#138: Russian ones on a quiet track)", () 
       "Sous-titrage ST' 501", 'Sous-titres réalisés par Jean Dupont', 'Subtitles by Jane Doe', 'Captions by Rev.com',
       'Sottotitoli creati dalla comunità Amara.org', 'Subtítulos realizados por la comunidad de Amara.org', 'Legendas pela comunidade Amara.org',
       'Napisy wykonane przez Jana Kowalskiego', 'Ondertiteling door Jan de Vries', '字幕由Amara.org社区提供',
+      'Hãy subscribe cho kênh Ghiền Mì Gõ Để không bỏ lỡ những video hấp dẫn', 'Hãy đăng ký kênh La La School để không bỏ lỡ những video hấp dẫn',
     ]) expect(isSubtitleCredit(t), t).toBe(true)
   })
   it('are not real sentences that mention subtitles or an editor', () => {
@@ -106,6 +107,7 @@ describe("whisper's subtitle credits (#138: Russian ones on a quiet track)", () 
       'Who made the subtitles for the launch video?', 'The subtitles by default are off, can you turn them on?',
       'Die Untertitel fehlen noch im Export.', 'Les sous-titres sont en retard, on les livre lundi.',
       'Subtitles by Jane Doe were great, but the client wants a second pass on the Spanish version before Friday please',
+      'Hãy đăng ký cho kênh của công ty trước thứ sáu', 'Tiếp theo thì mình sẽ không chỉ muốn biết là ở đâu',
     ]) expect(isSubtitleCredit(t), t).toBe(false)
   })
 })
